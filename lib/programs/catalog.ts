@@ -40,6 +40,8 @@ const planned = (id: string, title: string, description: string, category: Progr
   purpose: description, programPurpose: description, recommendedWhen,
   expectedBenefit: [expectedBenefit], safetyNotes: "Ez a program általános munkahelyi jólléti és energiamenedzsment célokat szolgál. Nem egészségügyi kezelés, rehabilitáció vagy terápia. Ha fájdalmat, szédülést vagy rosszullétet tapasztalsz, szakítsd meg a gyakorlatot.",
   evidenceTag: "Content review pending", contentStatus: "planned", intensity: "LOW",
+  scriptStatus: "script-ready",
+  productionNotes: ["Egyszereplős iroda vagy home office jelenet", "Magyar, nyugodt voiceover", "Thumbnail és videó még szükséges"],
 });
 
 // Content-ready placeholders keep the catalog and recommendation model extensible while new recordings are produced.

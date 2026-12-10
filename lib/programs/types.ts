@@ -31,5 +31,7 @@ export interface Program {
   safetyNotes?: string;
   evidenceTag?: "Air-Bo editorial" | "Evidence-informed" | "Content review pending";
   contentStatus?: "ready" | "planned";
+  scriptStatus?: "not-started" | "script-ready" | "recorded" | "published";
+  productionNotes?: string[];
   intensity?: "LOW" | "MODERATE";
 }
