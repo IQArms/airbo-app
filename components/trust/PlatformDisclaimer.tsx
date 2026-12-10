@@ -1,0 +1,1 @@
+export function PlatformDisclaimer() { return <p className="mx-auto max-w-[900px] px-6 pb-8 text-center text-xs leading-5 text-ink/50">Air-Bo educational workplace wellbeing guidance and self-reflection tools. The platform does not provide medical advice, diagnosis, treatment, or healthcare services.</p>; }

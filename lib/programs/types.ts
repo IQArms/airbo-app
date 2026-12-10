@@ -22,4 +22,6 @@ export interface Program {
   videoUrl?: string;
   personaTags?: ProgramPersona[];
   energyTags?: string[];
+  purpose?: string;
+  intensity?: "LOW" | "MODERATE";
 }

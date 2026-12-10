@@ -1,12 +1,12 @@
 import type { CategoryScores, Recommendation } from "./types";
 
 const catalog: Recommendation[] = [
-  { id: "breathing-reset", title: "Légzéses reset", description: "Két perc lassú légzés a figyelemváltás támogatására.", durationMinutes: 2, tags: ["breathing", "focus"] },
-  { id: "desk-mobility", title: "Asztal melletti átmozgatás", description: "Rövid mobilizáló mozdulatsor, hogy könnyebb legyen újra lendületbe kerülni.", durationMinutes: 6, tags: ["movement", "activation"] },
-  { id: "focus-start", title: "Fókuszindító blokk", description: "Egy rövid rituálé a következő fontos feladat tiszta elkezdéséhez.", durationMinutes: 5, tags: ["focus", "rhythm"] },
-  { id: "recovery-pause", title: "Regeneráló szünet", description: "Képernyőmentes szünet, amely segít lezárni az előző feladatot.", durationMinutes: 10, tags: ["recovery", "awareness"] },
-  { id: "energy-activation", title: "Energiaaktiváló blokk", description: "Rövid, álló gyakorlatok a napközbeni lendület visszahozásához.", durationMinutes: 7, tags: ["activation", "movement"] },
-  { id: "priority-reset", title: "Prioritás-reset", description: "Három kérdés, amely segít csökkenteni a figyelmi szétszórtságot.", durationMinutes: 4, tags: ["focus", "breathing"] },
+  { id: "breathing-reset", title: "Légzéses reset", description: "Két perc lassú légzés a figyelemváltás támogatására.", durationMinutes: 2, tags: ["breathing", "focus"], rationale: "A válaszaid alapján a figyelemváltást támogató rövid rutin hasznos következő lépés lehet." },
+  { id: "desk-mobility", title: "Asztal melletti átmozgatás", description: "Rövid mobilizáló mozdulatsor, hogy könnyebb legyen újra lendületbe kerülni.", durationMinutes: 6, tags: ["movement", "activation"], rationale: "A mozgás- és energia-válaszaid alapján egy rövid, munka közben beilleszthető mozgásszünetet emeltünk ki." },
+  { id: "focus-start", title: "Fókuszindító blokk", description: "Egy rövid rituálé a következő fontos feladat tiszta elkezdéséhez.", durationMinutes: 5, tags: ["focus", "rhythm"], rationale: "A válaszaid a fókuszt támogató napi szokások erősítésére adnak lehetőséget." },
+  { id: "recovery-pause", title: "Regeneráló szünet", description: "Képernyőmentes szünet, amely segít lezárni az előző feladatot.", durationMinutes: 10, tags: ["recovery", "awareness"], rationale: "A válaszaidban a regeneráló ritmus következetességében láttunk fejleszthető mintát." },
+  { id: "energy-activation", title: "Energiaaktiváló blokk", description: "Rövid, álló gyakorlatok a napközbeni lendület visszahozásához.", durationMinutes: 7, tags: ["activation", "movement"], rationale: "Az energia- és mozgásmintáidhoz egy rövid, munkahelyen is végezhető aktivitást választottunk." },
+  { id: "priority-reset", title: "Prioritás-reset", description: "Három kérdés, amely segít csökkenteni a figyelmi szétszórtságot.", durationMinutes: 4, tags: ["focus", "breathing"], rationale: "A válaszaid alapján a következő fontos lépés tisztázása támogathatja a fókuszod." },
 ];
 
 export function getRecommendations(scores: CategoryScores, limit = 3): Recommendation[] {
