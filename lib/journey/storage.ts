@@ -1,11 +1,12 @@
 import type { AssessmentSnapshot, JourneyWindow } from "./types";
+import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
 
 export const JOURNEY_STORAGE_KEY = "airbo:assessment-history:v1";
 
 export function loadAssessmentHistory(): AssessmentSnapshot[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(JOURNEY_STORAGE_KEY);
+    const raw = localStorageAccess.get(JOURNEY_STORAGE_KEY);
     if (!raw) return [];
     const parsed: unknown = JSON.parse(raw);
     if (!Array.isArray(parsed)) return [];
@@ -15,7 +16,7 @@ export function loadAssessmentHistory(): AssessmentSnapshot[] {
 
 export function saveAssessmentSnapshot(snapshot: AssessmentSnapshot): AssessmentSnapshot[] {
   const history = [...loadAssessmentHistory().filter((item) => item.id !== snapshot.id), snapshot].sort((a, b) => a.completedAt.getTime() - b.completedAt.getTime());
-  if (typeof window !== "undefined") window.localStorage.setItem(JOURNEY_STORAGE_KEY, JSON.stringify(history));
+  if (typeof window !== "undefined") localStorageAccess.set(JOURNEY_STORAGE_KEY, JSON.stringify(history));
   return history;
 }
 

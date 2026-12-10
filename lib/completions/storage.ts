@@ -1,4 +1,5 @@
 import type { ProgramCompletion } from "./types";
+import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
 import { recordActivity } from "@/src/lib/activity";
 
 export const COMPLETIONS_STORAGE_KEY = "airbo:program-completions:v1";
@@ -6,7 +7,7 @@ export const COMPLETIONS_STORAGE_KEY = "airbo:program-completions:v1";
 export function loadProgramCompletions(): ProgramCompletion[] {
   if (typeof window === "undefined") return [];
   try {
-    const raw = window.localStorage.getItem(COMPLETIONS_STORAGE_KEY);
+    const raw = localStorageAccess.get(COMPLETIONS_STORAGE_KEY);
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(parsed)) return [];
     return parsed.filter(isCompletion).map((item) => ({ ...item, completedAt: new Date(item.completedAt) })).sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime());
@@ -15,7 +16,7 @@ export function loadProgramCompletions(): ProgramCompletion[] {
 
 export function saveProgramCompletion(completion: ProgramCompletion): ProgramCompletion[] {
   const next = [completion, ...loadProgramCompletions().filter((item) => item.id !== completion.id)];
-  if (typeof window !== "undefined") window.localStorage.setItem(COMPLETIONS_STORAGE_KEY, JSON.stringify(next));
+  if (typeof window !== "undefined") localStorageAccess.set(COMPLETIONS_STORAGE_KEY, JSON.stringify(next));
   recordActivity("program_completed", { programId: completion.programId, minutes: completion.durationCompleted });
   return next;
 }
