@@ -1,1 +1,2 @@
-export const protectedPaths = ["/app", "/journey", "/activity", "/programs", "/recommendations", "/profile"];
+import type { NextAuthConfig } from "next-auth";
+export default { pages: { signIn: "/login" }, session: { strategy: "jwt" }, callbacks: { authorized({ auth, request }) { const protectedPath = ["/app", "/journey", "/activity", "/programs", "/recommendations", "/profile"].some((path) => request.nextUrl.pathname.startsWith(path)); return !protectedPath || Boolean(auth?.user); }, jwt({ token, user }) { if (user) token.userId = user.id; return token; }, session({ session, token }) { if (session.user) session.user.id = String(token.userId ?? token.sub); return session; } }, providers: [] } satisfies NextAuthConfig;
