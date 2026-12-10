@@ -1,0 +1,3 @@
+import { getStorageAdapter } from "./adapter-factory"; import type { StorageAdapter } from "./types";
+export class PersistenceService { constructor(private readonly adapter: StorageAdapter = getStorageAdapter()) {} getAssessmentHistory(){return this.adapter.getAssessmentHistory()} saveAssessmentResult(x:Parameters<StorageAdapter["saveAssessmentResult"]>[0]){return this.adapter.saveAssessmentResult(x)} getActivityEvents(){return this.adapter.getActivityEvents()} saveActivityEvent(x:Parameters<StorageAdapter["saveActivityEvent"]>[0]){return this.adapter.saveActivityEvent(x)} }
+export const persistenceService = new PersistenceService();
