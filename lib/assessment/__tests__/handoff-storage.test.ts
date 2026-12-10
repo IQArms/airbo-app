@@ -3,7 +3,10 @@ import { clearAssessmentHandoff, loadAssessmentHandoff, saveAssessmentHandoff } 
 import { sampleAssessment, runAssessment } from "..";
 
 const result = runAssessment(sampleAssessment);
-beforeEach(() => { localStorage.clear(); });
+beforeEach(() => {
+  const store = new Map<string, string>();
+  Object.defineProperty(globalThis, "window", { configurable: true, value: { localStorage: { getItem: (key: string) => store.get(key) ?? null, setItem: (key: string, value: string) => store.set(key, value), removeItem: (key: string) => store.delete(key) } } });
+});
 describe("assessment handoff storage", () => {
   it("persists and clears an anonymous result", () => {
     saveAssessmentHandoff(result);
