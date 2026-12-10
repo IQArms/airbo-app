@@ -3,6 +3,7 @@ node_modules/
 dist/
 out/
 coverage/
+test-results/
 .env*
 !.env.example
 npm-debug.log*
