@@ -10,7 +10,7 @@ export function recommendPrograms(persona: ProgramPersona, scores: CategoryScore
     ["breathing", Math.max(20, 100 - scores.stressLoad)],
     ["activation", 100 - scores.energy],
   ]);
-  return [...programs].sort((a, b) => score(b) - score(a) || a.durationMinutes - b.durationMinutes).slice(0, limit);
+  return programs.filter((program) => program.contentStatus !== "planned").sort((a, b) => score(b) - score(a) || a.durationMinutes - b.durationMinutes).slice(0, limit);
   function score(program: Program) {
     const personaBoost = program.targetPersonas.includes(persona) ? 80 : 0;
     return personaBoost + program.tags.reduce((sum, tag) => sum + (needs.get(tag) ?? 0), 0);

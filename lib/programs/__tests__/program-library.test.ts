@@ -4,8 +4,8 @@ import { recommendPrograms } from "../recommendation-service";
 import { createDailyProgram } from "../../assessment/daily-program-engine";
 
 describe("Video Program Library v1", () => {
-  it("contains 12 programs across all four categories", () => {
-    expect(programs).toHaveLength(12);
+  it("contains a 30-program catalog across all four categories", () => {
+    expect(programs).toHaveLength(30);
     expect(new Set(programs.map((program) => program.category))).toEqual(new Set(["Breathing", "Focus", "Movement", "Recovery"]));
   });
 
@@ -16,7 +16,7 @@ describe("Video Program Library v1", () => {
       expect(program.durationMinutes).toBeGreaterThan(0);
       expect(program.tags.length).toBeGreaterThan(0);
       expect(program.targetPersonas.length).toBeGreaterThan(0);
-      expect(program.video.thumbnail).toContain("/programs/");
+      expect(program.video.thumbnail.length).toBeGreaterThan(0);
       expect(program.video.videoPath).toContain("/videos/");
     }
   });

@@ -6,6 +6,8 @@ export interface VideoMetadata {
   thumbnail: string;
   provider: "local" | "stream";
   accessibilityLabel: string;
+  durationSeconds?: number;
+  videoUrl?: string;
 }
 
 export interface Program {
@@ -23,5 +25,11 @@ export interface Program {
   personaTags?: ProgramPersona[];
   energyTags?: string[];
   purpose?: string;
+  programPurpose?: string;
+  recommendedWhen?: string[];
+  expectedBenefit?: string[];
+  safetyNotes?: string;
+  evidenceTag?: "Air-Bo editorial" | "Evidence-informed" | "Content review pending";
+  contentStatus?: "ready" | "planned";
   intensity?: "LOW" | "MODERATE";
 }

@@ -1,4 +1,4 @@
-import type { Program } from "./types";
+import type { Program, ProgramPersona } from "./types";
 
 let videoSequence = 0;
 const video = (id: string, label: string, durationMinutes = 2, category: Program["category"] = "Breathing") => {
@@ -21,5 +21,47 @@ export const programs: Program[] = [
   { id: "recovery-end-day", title: "Munkanap-záró átállás", description: "Rövid vezetett rutin a munkanap lezárásához és a figyelem másik ritmusba állításához.", durationMinutes: 8, tags: ["recovery", "transition", "end-of-day"], targetPersonas: ["Recovery Needed", "Focus Builder", "Growth Mode"], category: "Recovery", video: video("recovery-end-day", "Munkanap-záró figyelemváltó rutin") },
   { id: "recovery-micro-pause", title: "Mikroszünet-rutin", description: "Egyszerű, ismételhető szünetstruktúra két intenzív munkablokk között.", durationMinutes: 3, tags: ["recovery", "rhythm", "reset"], targetPersonas: ["Energy Rebuilder", "Stable Performer", "Peak Performer"], category: "Recovery", video: video("recovery-micro-pause", "Két munkablokk közötti mikroszünet-rutin") },
 ];
+
+const plannedVideo = (id: string, title: string, category: Program["category"], durationMinutes: number): Program["video"] => ({
+  videoPath: "/videos/coming-soon.mp4",
+  thumbnail: `/images/airbo/${category === "Movement" ? "movement-reset" : category === "Breathing" ? "breathing-pause" : category === "Focus" ? "checkin-energy-reflection" : "habit-building"}.png`,
+  provider: "local",
+  accessibilityLabel: `${title} – tervezett Air-Bo program`,
+  durationSeconds: durationMinutes * 60,
+  videoUrl: `/videos/${id}.mp4`,
+});
+
+const planned = (id: string, title: string, description: string, category: Program["category"], durationMinutes: number, tags: string[], recommendedWhen: string[], expectedBenefit: string, personas: ProgramPersona[]): Program => ({
+  id, title, description, durationMinutes, tags, targetPersonas: personas, category,
+  video: plannedVideo(id, title, category, durationMinutes),
+  durationSeconds: durationMinutes * 60,
+  thumbnail: `/images/airbo/${category === "Movement" ? "movement-reset" : category === "Breathing" ? "breathing-pause" : category === "Focus" ? "checkin-energy-reflection" : "habit-building"}.png`,
+  videoUrl: `/videos/${id}.mp4`, personaTags: personas, energyTags: tags,
+  purpose: description, programPurpose: description, recommendedWhen,
+  expectedBenefit: [expectedBenefit], safetyNotes: "Ez a program általános munkahelyi jólléti és energiamenedzsment célokat szolgál. Nem egészségügyi kezelés, rehabilitáció vagy terápia. Ha fájdalmat, szédülést vagy rosszullétet tapasztalsz, szakítsd meg a gyakorlatot.",
+  evidenceTag: "Content review pending", contentStatus: "planned", intensity: "LOW",
+});
+
+// Content-ready placeholders keep the catalog and recommendation model extensible while new recordings are produced.
+programs.push(
+  planned("movement-neck-reset", "Neck Reset", "Kétperces, lassú nyak- és vállmozgás képernyős munkanap közben.", "Movement", 2, ["movement", "desk", "neck"], ["Hosszú ülés után", "Képernyőváltáskor"], "Könnyebb testhelyzetváltás és frissebb munkaritmus.", ["Recovery Needed", "Energy Rebuilder"]),
+  planned("movement-thoracic-rotation", "Thoracic Rotation", "Álló, könnyű törzsrotáció a munkanapi mozgásritmus megtörésére.", "Movement", 3, ["movement", "mobility", "desk"], ["Délutáni energiaeséskor", "Ülőblokk után"], "Aktívabb átmenet két munkablokk között.", ["Energy Rebuilder", "Growth Mode"]),
+  planned("movement-wrist-relief", "Wrist Relief", "Rövid csukló- és alkarátmozgatás billentyűzetes munkához.", "Movement", 2, ["movement", "desk", "hands"], ["Intenzív gépelés után", "Szünetben"], "Tudatosabb szünet a kézhasználatban.", ["Recovery Needed", "Stable Performer"]),
+  planned("movement-hip-opener", "Hip Opener", "Kíméletes álló mobilitási blokk, amely segít kiszakadni az ülő helyzetből.", "Movement", 3, ["movement", "desk", "standing"], ["Hosszú ülőblokk után"], "Több változatosság a munkanapi mozgásban.", ["Energy Rebuilder", "Recovery Needed"]),
+  planned("movement-standing-flow", "Standing Mobility Flow", "Ötperces, alacsony intenzitású álló mozgássor a munkanap közepére.", "Movement", 5, ["movement", "standing", "reset"], ["Ebéd után", "Délutáni újraindításkor"], "Frissebb átmenet a nap következő szakaszába.", ["Growth Mode", "Peak Performer"]),
+  planned("breath-physiological-sigh", "Physiological Sigh", "Rövid, könnyen követhető légzési szünet egy intenzív munkablokk után.", "Breathing", 2, ["breathing", "reset", "transition"], ["Meeting után", "Feszített munkablokk lezárásakor"], "Tudatosabb váltás a következő feladatra.", ["Recovery Needed", "Focus Builder"]),
+  planned("breath-box-breathing", "Box Breathing", "Egyenletes, egyszerű ritmus a figyelem visszahozásához.", "Breathing", 3, ["breathing", "focus", "rhythm"], ["Fókuszvesztéskor", "Fontos feladat előtt"], "Nyugodtabb belépés a következő munkablokkba.", ["Focus Builder", "Stable Performer"]),
+  planned("breath-four-six", "4–6 Breathing", "Lassú légzési ritmus rövid munkanapi szünethez.", "Breathing", 3, ["breathing", "recovery", "pause"], ["Délutáni fáradtságkor", "Képernyőszünetben"], "Tudatosabb ritmusváltás és megérkezés.", ["Recovery Needed", "Energy Rebuilder"]),
+  planned("breath-calm-reset", "Calm Reset", "Kétperces vezetett figyelem- és légzésszünet a zajos nap közepén.", "Breathing", 2, ["breathing", "calm", "reset"], ["Túl sok megszakítás után", "Új feladat előtt"], "Egyszerűbb visszatérés az aktuális feladathoz.", ["Focus Builder", "Recovery Needed"]),
+  planned("breath-stress-interrupt", "Stress Interrupt", "Egy rövid, önkéntes szünet a terheltebb munkapercek megszakítására.", "Breathing", 2, ["breathing", "pause", "workload"], ["Sűrű munkanapon", "Feladatváltás előtt"], "Több választási lehetőség a munkaritmusban.", ["Recovery Needed", "Energy Rebuilder"]),
+  planned("focus-deep-work-ritual", "Deep Work Start Ritual", "Ötperces indító rutin a következő fókuszblokk tiszta megkezdéséhez.", "Focus", 5, ["focus", "deep-work", "planning"], ["Fontos feladat előtt"], "Konkrétabb következő lépés és kevesebb indulási súrlódás.", ["Focus Builder", "Growth Mode"]),
+  planned("focus-context-switch-reset", "Context Switching Reset", "Rövid lezáró és újranyitó rutin gyakori feladatváltásokhoz.", "Focus", 3, ["focus", "transition", "reset"], ["Megszakítás után"], "Könnyebb visszatérés az aktuális prioritáshoz.", ["Focus Builder", "Stable Performer"]),
+  planned("focus-email-reset", "Email Reset", "Egyszerű keret a levelezésből való kilépéshez és a következő blokk kijelöléséhez.", "Focus", 4, ["focus", "email", "boundaries"], ["Email-blokk után"], "Tudatosabb átmenet a kommunikációból a fókuszmunkába.", ["Focus Builder", "Peak Performer"]),
+  planned("focus-afternoon-recovery", "Afternoon Focus Recovery", "Rövid fókusz-újratervezés a nap második felére.", "Focus", 4, ["focus", "afternoon", "recovery"], ["Délutáni energiaeséskor"], "Reálisabb következő feladat és fókuszáltabb lezárás.", ["Energy Rebuilder", "Growth Mode"]),
+  planned("recovery-afternoon-recharge", "Afternoon Recharge", "Kétperces vezetett szünet a nap második felének újraindításához.", "Recovery", 2, ["recovery", "afternoon", "reset"], ["Délutáni energiaeséskor"], "Kisebb, elvégezhető újrakezdés.", ["Energy Rebuilder", "Recovery Needed"]),
+  planned("recovery-screen-fatigue", "Screen Fatigue Recovery", "Képernyőmentes, alacsony intenzitású szünet a digitális munkablokkok között.", "Recovery", 3, ["recovery", "screen-break", "pause"], ["Hosszú képernyőidő után"], "Változatosabb munkanapi ritmus.", ["Recovery Needed", "Energy Rebuilder"]),
+  planned("recovery-energy-dip", "Energy Dip Recovery", "Egyszerű döntési pontokkal vezetett mikroszünet a nap közepén.", "Recovery", 3, ["recovery", "energy", "midday"], ["Energiaeséskor", "Ebéd után"], "Kisebb következő lépés és könnyebb újraindulás.", ["Energy Rebuilder", "Growth Mode"]),
+  planned("recovery-overload-reset", "Overload Recovery", "Ötperces munkaritmus-reset, amikor túl sok szál fut párhuzamosan.", "Recovery", 5, ["recovery", "workload", "reset"], ["Túlterhelt napokon", "Sok párhuzamos feladatnál"], "Átláthatóbb következő lépés.", ["Recovery Needed", "Focus Builder"]),
+);
 
 export function getProgramById(id: string) { return programs.find((program) => program.id === id); }
