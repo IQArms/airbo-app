@@ -1,0 +1,7 @@
+import { ArrowDownRight, ArrowUpRight, CalendarDays, Sparkles } from "lucide-react";
+import type { AssessmentSnapshot } from "@/lib/journey";
+
+export function JourneySummary({ current, previous }: { current: AssessmentSnapshot; previous: AssessmentSnapshot }) {
+  const delta = current.energyIndex - previous.energyIndex;
+  return <div className="grid gap-4 sm:grid-cols-3"><div className="rounded-3xl bg-ink p-5 text-white"><div className="text-sm text-white/55">Current Energy Index</div><div className="mt-3 text-4xl font-semibold">{current.energyIndex}</div><div className={`mt-2 text-sm ${delta >= 0 ? "text-mint" : "text-coral"}`}>{delta >= 0 ? <ArrowUpRight size={15} className="mr-1 inline" /> : <ArrowDownRight size={15} className="mr-1 inline" />}{delta >= 0 ? "+" : ""}{delta} az előzőhöz képest</div></div><div className="rounded-3xl bg-white p-5 shadow-sm"><div className="text-sm text-ink/50">Last Assessment</div><div className="mt-3 text-xl font-semibold">{current.persona}</div><div className="mt-2 text-sm text-ink/50"><CalendarDays size={14} className="mr-1 inline" />{current.completedAt.toLocaleDateString("hu-HU")}</div></div><div className="rounded-3xl bg-sage/60 p-5"><div className="text-sm text-ink/55">Previous Assessment</div><div className="mt-3 text-xl font-semibold">{previous.persona}</div><div className="mt-2 text-sm text-ink/55"><Sparkles size={14} className="mr-1 inline" />{previous.energyIndex} Energy Index</div></div></div>;
+}

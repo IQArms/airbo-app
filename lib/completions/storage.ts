@@ -1,0 +1,27 @@
+import type { ProgramCompletion } from "./types";
+
+export const COMPLETIONS_STORAGE_KEY = "airbo:program-completions:v1";
+
+export function loadProgramCompletions(): ProgramCompletion[] {
+  if (typeof window === "undefined") return [];
+  try {
+    const raw = window.localStorage.getItem(COMPLETIONS_STORAGE_KEY);
+    const parsed: unknown = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter(isCompletion).map((item) => ({ ...item, completedAt: new Date(item.completedAt) })).sort((a, b) => b.completedAt.getTime() - a.completedAt.getTime());
+  } catch { return []; }
+}
+
+export function saveProgramCompletion(completion: ProgramCompletion): ProgramCompletion[] {
+  const next = [completion, ...loadProgramCompletions().filter((item) => item.id !== completion.id)];
+  if (typeof window !== "undefined") window.localStorage.setItem(COMPLETIONS_STORAGE_KEY, JSON.stringify(next));
+  return next;
+}
+
+export function hasCompletedProgram(programId: string): boolean { return loadProgramCompletions().some((item) => item.programId === programId); }
+
+function isCompletion(value: unknown): value is ProgramCompletion {
+  if (!value || typeof value !== "object") return false;
+  const item = value as Partial<ProgramCompletion>;
+  return typeof item.id === "string" && typeof item.programId === "string" && typeof item.completedAt === "string" && typeof item.durationCompleted === "number" && typeof item.completionRate === "number";
+}

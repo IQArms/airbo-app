@@ -1,0 +1,3 @@
+import { Flame } from "lucide-react";
+
+export function ProgramStreakCard({ streak }: { streak: number }) { return <div className="rounded-3xl bg-sun/60 p-5"><div className="flex items-center justify-between"><span className="grid h-11 w-11 place-items-center rounded-2xl bg-white/70"><Flame size={20} /></span><span className="text-xs font-bold uppercase tracking-[.14em] text-ink/50">Program Streak</span></div><div className="mt-6 text-4xl font-semibold">{streak} <span className="text-lg text-ink/50">nap</span></div><p className="mt-2 text-sm leading-6 text-ink/60">A rendszeres kis lépések építik a saját munkaritmusodat.</p></div>; }
