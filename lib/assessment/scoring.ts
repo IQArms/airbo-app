@@ -6,7 +6,7 @@ const clamp = (value: number, min = 0, max = 100) => Math.min(max, Math.max(min,
 const normalize = (answer: AssessmentAnswer, reverse = false) => ((reverse ? 6 - answer : answer) - 1) * 25;
 
 export function calculateCategoryScores(responses: AssessmentResponse[]): CategoryScores {
-  const result = Object.fromEntries(categories.map((category) => [category, 0])) as CategoryScores;
+  const result: CategoryScores = { energy: 0, focus: 0, recovery: 0, movement: 0, stressLoad: 0 };
   for (const category of categories) {
     const questions = assessmentQuestions.filter((question) => question.category === category);
     const answered = questions.map((question) => ({ question, response: responses.find((item) => item.questionId === question.id) })).filter((item) => item.response);

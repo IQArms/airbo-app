@@ -19,11 +19,11 @@ describe("Assessment Engine v1", () => {
   });
 
   it("reverse scores stress load", () => {
-    const low = calculateCategoryScores(input(1).responses);
-    const high = calculateCategoryScores({ responses: assessmentQuestions.map((question) => ({ questionId: question.id, answer: question.reverseScored ? 5 : 1 })) }.responses);
+    const low = calculateCategoryScores(assessmentQuestions.map((question) => ({ questionId: question.id, answer: 1 })));
+    const high = calculateCategoryScores(assessmentQuestions.map((question) => ({ questionId: question.id, answer: 5 })));
     expect(low.stressLoad).toBe(100);
     expect(high.stressLoad).toBe(0);
-    expect(calculateEnergyIndex(high)).toBe(20);
+    expect(calculateEnergyIndex(high)).toBe(80);
   });
 
   it("returns three recommendations and a composed daily program", () => {
