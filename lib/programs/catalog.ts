@@ -1,9 +1,14 @@
 import type { Program } from "./types";
 
-const video = (id: string, label: string) => ({ videoPath: `/videos/${id}.mp4`, thumbnail: `/programs/${id}.jpg`, provider: "local" as const, accessibilityLabel: label });
+let videoSequence = 0;
+const video = (id: string, label: string, durationMinutes = 2, category: Program["category"] = "Breathing") => {
+  const index = Math.min(10, ++videoSequence);
+  const videoUrl = `/videos/airbo-short-${String(index).padStart(2, "0")}.mp4`;
+  return { videoPath: videoUrl, thumbnail: `/programs/${id}.jpg`, provider: "local" as const, accessibilityLabel: label, durationSeconds: durationMinutes * 60, videoUrl };
+};
 
 export const programs: Program[] = [
-  { id: "breath-reset-02", title: "2 perces légzéses reset", description: "Rövid vezetett ritmusváltás, amikor új feladatra készülsz vagy túl sok minden versenyez a figyelmedért.", durationMinutes: 2, tags: ["breathing", "focus", "reset"], targetPersonas: ["Focus Builder", "Growth Mode", "Stable Performer"], category: "Breathing", video: video("breath-reset-02", "Lassú, vezetett légzéses reset ülő munkakörnyezetben") },
+  { id: "breath-reset-02", title: "2 perces légzéses reset", description: "Rövid vezetett ritmusváltás, amikor új feladatra készülsz vagy túl sok minden versenyez a figyelmedért.", durationMinutes: 2, tags: ["breathing", "focus", "reset"], targetPersonas: ["Focus Builder", "Growth Mode", "Stable Performer"], category: "Breathing", video: video("breath-reset-02", "Lassú, vezetett légzéses reset ülő munkakörnyezetben", 2, "Breathing") },
   { id: "breath-start-day", title: "Reggeli energiaindító", description: "Csendes kezdés a munkanaphoz: légzés és figyelemhangolás egyetlen rövid blokkban.", durationMinutes: 5, tags: ["breathing", "activation", "start"], targetPersonas: ["Energy Rebuilder", "Growth Mode", "Stable Performer"], category: "Breathing", video: video("breath-start-day", "Reggeli energiaindító légzés és figyelemhangolás") },
   { id: "breath-transition", title: "Meeting utáni váltás", description: "Segít lezárni az előző beszélgetést és tisztábban belépni a következő feladatba.", durationMinutes: 3, tags: ["breathing", "transition", "focus"], targetPersonas: ["Focus Builder", "Stable Performer", "Peak Performer"], category: "Breathing", video: video("breath-transition", "Meeting utáni figyelemváltó gyakorlat") },
   { id: "focus-deep-start", title: "Deep focus indítás", description: "Öt perc, amely segít kijelölni a következő fontos lépést és elindítani a fókuszblokkot.", durationMinutes: 5, tags: ["focus", "planning", "deep-work"], targetPersonas: ["Focus Builder", "Growth Mode", "Peak Performer"], category: "Focus", video: video("focus-deep-start", "Fókuszblokk indítása és prioritás kijelölése") },

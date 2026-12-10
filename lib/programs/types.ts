@@ -17,4 +17,9 @@ export interface Program {
   targetPersonas: ProgramPersona[];
   category: ProgramCategory;
   video: VideoMetadata;
+  durationSeconds?: number;
+  thumbnail?: string;
+  videoUrl?: string;
+  personaTags?: ProgramPersona[];
+  energyTags?: string[];
 }
