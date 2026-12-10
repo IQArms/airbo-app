@@ -38,5 +38,16 @@ describe("Assessment Engine v1", () => {
     const output = runAssessment({ responses: [{ questionId: "unknown", answer: 1 }] });
     expect(output.energyIndex).toBe(50);
     expect(output.categoryScores.energy).toBe(50);
+    expect(output.progress).toEqual({ answered: 0, total: 20, completionPercent: 0, isComplete: false });
+  });
+
+  it("deduplicates responses and rejects invalid runtime answers", () => {
+    const output = runAssessment({ responses: [
+      { questionId: "energy-1", answer: 5 },
+      { questionId: "energy-1", answer: 1 },
+      { questionId: "energy-2", answer: 9 as 1 },
+    ] });
+    expect(output.progress.answered).toBe(1);
+    expect(output.progress.completionPercent).toBe(5);
   });
 });
