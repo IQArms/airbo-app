@@ -1,6 +1,5 @@
-import type { DailyProgram, Recommendation } from "./types";
-import type { CategoryScores, Persona } from "./types";
-import { recommendPrograms } from "@/lib/programs";
+import type { CategoryScores, DailyProgram, Persona } from "./types";
+import { recommendPrograms } from "../programs";
 
 export function createDailyProgram(persona: Persona, scores: CategoryScores): DailyProgram {
   const selected = recommendPrograms(persona, scores, 3);

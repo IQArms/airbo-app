@@ -1,4 +1,4 @@
-import type { CategoryScores } from "@/lib/assessment/types";
+import type { CategoryScores } from "../assessment/types";
 import type { Program, ProgramPersona } from "./types";
 import { programs } from "./catalog";
 

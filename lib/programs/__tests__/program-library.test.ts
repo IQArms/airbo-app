@@ -1,0 +1,37 @@
+import { describe, expect, it } from "vitest";
+import { programs } from "../catalog";
+import { recommendPrograms } from "../recommendation-service";
+import { createDailyProgram } from "../../assessment/daily-program-engine";
+
+describe("Video Program Library v1", () => {
+  it("contains 12 programs across all four categories", () => {
+    expect(programs).toHaveLength(12);
+    expect(new Set(programs.map((program) => program.category))).toEqual(new Set(["Breathing", "Focus", "Movement", "Recovery"]));
+  });
+
+  it("stores complete video metadata for every program", () => {
+    for (const program of programs) {
+      expect(program.title.length).toBeGreaterThan(0);
+      expect(program.description.length).toBeGreaterThan(0);
+      expect(program.durationMinutes).toBeGreaterThan(0);
+      expect(program.tags.length).toBeGreaterThan(0);
+      expect(program.targetPersonas.length).toBeGreaterThan(0);
+      expect(program.video.thumbnail).toContain("/programs/");
+      expect(program.video.videoPath).toContain("/videos/");
+    }
+  });
+
+  it("prioritizes programs for the current persona and energy signals", () => {
+    const result = recommendPrograms("Focus Builder", { energy: 70, focus: 25, recovery: 70, movement: 70, stressLoad: 75 });
+    expect(result).toHaveLength(3);
+    expect(result.some((program) => program.category === "Focus")).toBe(true);
+    expect(result.every((program) => program.video.videoPath.length > 0)).toBe(true);
+  });
+
+  it("returns actual program entities from the daily program engine", () => {
+    const daily = createDailyProgram("Recovery Needed", { energy: 40, focus: 60, recovery: 25, movement: 45, stressLoad: 50 });
+    expect(daily.steps).toHaveLength(3);
+    expect(daily.steps.every((step) => step.program.id === step.programId)).toBe(true);
+    expect(daily.steps.every((step) => step.program.video.videoPath)).toBe(true);
+  });
+});
