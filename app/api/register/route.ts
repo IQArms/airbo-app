@@ -1,10 +1,11 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import type { Prisma } from "@prisma/client";
 import { db } from "@/src/lib/db/client";
 import { hashPassword, isValidPassword } from "@/src/lib/auth/password";
 
 const bodySchema = z.object({ name: z.string().trim().min(1).max(80), email: z.string().email(), password: z.string().min(8) });
+type TransactionInput = Parameters<typeof db.$transaction>[0];
+type TransactionClient = TransactionInput extends (tx: infer T) => unknown ? T : never;
 
 export async function POST(request: Request) {
   const payload = await request.json();
@@ -14,7 +15,7 @@ export async function POST(request: Request) {
   const exists = await db.user.findUnique({ where: { email } });
   if (exists) return NextResponse.json({ error: "Ezzel az email címmel már létezik profil." }, { status: 409 });
   const handoff = payload.handoff;
-  const user = await db.$transaction(async (tx: Prisma.TransactionClient) => {
+  const user = await db.$transaction(async (tx: TransactionClient) => {
     const created = await tx.user.create({ data: { name: parsed.data.name, email, passwordHash: await hashPassword(parsed.data.password), profile: { create: {} }, journey: { create: {} } }, include: { profile: true } });
     if (handoff?.assessmentResult) {
       const result = handoff.assessmentResult;
