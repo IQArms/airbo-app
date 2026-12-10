@@ -6,3 +6,4 @@ export * from "./recommendation-engine";
 export * from "./daily-program-engine";
 export * from "./assessment-engine";
 export * from "./samples";
+export * from "./workplace-reflection";
