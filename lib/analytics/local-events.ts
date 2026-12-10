@@ -1,4 +1,4 @@
-export type AirBoEventName = "assessment_completed" | "assessment_handoff_created" | "registration_started" | "registration_completed" | "handoff_imported" | "dashboard_first_visit" | "ENERGY_INDEX_INFO_OPENED" | "RECOMMENDATION_RATIONALE_VIEWED" | "VIDEO_SAFETY_ACKNOWLEDGED" | "VIDEO_STARTED" | "VIDEO_COMPLETED";
+export type AirBoEventName = "assessment_completed" | "assessment_handoff_created" | "registration_started" | "registration_completed" | "handoff_imported" | "dashboard_first_visit" | "ENERGY_INDEX_INFO_OPENED" | "RECOMMENDATION_RATIONALE_VIEWED" | "VIDEO_SAFETY_ACKNOWLEDGED" | "VIDEO_STARTED" | "VIDEO_COMPLETED" | "PRACTICE_COMPLETED";
 export interface AirBoEvent { name: AirBoEventName; createdAt: string; metadata?: Record<string, string | number | boolean>; }
 export const ANALYTICS_KEY = "airbo:analytics:v1";
 import { localStorageAccess } from "../../src/lib/persistence/local-storage-adapter";
