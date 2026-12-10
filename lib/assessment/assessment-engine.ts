@@ -15,7 +15,7 @@ export function runAssessment(input: AssessmentInput): AssessmentOutput {
   const persona = resolvePersona(categoryScores, energyIndex);
   const recommendations = getRecommendations(categoryScores, 3);
   const progress = { answered: responses.length, total: assessmentQuestions.length, completionPercent: Math.round((responses.length / assessmentQuestions.length) * 100), isComplete: responses.length === assessmentQuestions.length };
-  return { energyIndex, categoryScores, persona, explanation: explainPersona(persona, categoryScores), recommendations, dailyProgram: createDailyProgram(recommendations), progress };
+  return { energyIndex, categoryScores, persona, explanation: explainPersona(persona, categoryScores), recommendations, dailyProgram: createDailyProgram(persona, categoryScores), progress };
 }
 
 function isAssessmentAnswer(value: unknown): value is 1 | 2 | 3 | 4 | 5 {

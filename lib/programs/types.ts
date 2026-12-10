@@ -1,0 +1,20 @@
+export type ProgramCategory = "Breathing" | "Focus" | "Movement" | "Recovery";
+export type ProgramPersona = "Stable Performer" | "Focus Builder" | "Recovery Needed" | "Energy Rebuilder" | "Growth Mode" | "Peak Performer";
+
+export interface VideoMetadata {
+  videoPath: string;
+  thumbnail: string;
+  provider: "local" | "stream";
+  accessibilityLabel: string;
+}
+
+export interface Program {
+  id: string;
+  title: string;
+  description: string;
+  durationMinutes: number;
+  tags: string[];
+  targetPersonas: ProgramPersona[];
+  category: ProgramCategory;
+  video: VideoMetadata;
+}
