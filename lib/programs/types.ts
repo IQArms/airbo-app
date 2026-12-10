@@ -1,5 +1,6 @@
 export type ProgramCategory = "Breathing" | "Focus" | "Movement" | "Recovery";
 export type ProgramPersona = "Stable Performer" | "Focus Builder" | "Recovery Needed" | "Energy Rebuilder" | "Growth Mode" | "Peak Performer";
+export type ReflectionDimension = "Energy" | "Focus" | "Recovery" | "Movement" | "Workload";
 
 export interface VideoMetadata {
   videoPath: string;
@@ -33,5 +34,6 @@ export interface Program {
   contentStatus?: "ready" | "planned";
   scriptStatus?: "not-started" | "script-ready" | "recorded" | "published";
   productionNotes?: string[];
+  recommendationMapping?: ReflectionDimension[];
   intensity?: "LOW" | "MODERATE";
 }

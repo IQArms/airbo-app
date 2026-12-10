@@ -1,4 +1,4 @@
-import type { Program, ProgramPersona } from "./types";
+import type { Program, ProgramPersona, ReflectionDimension } from "./types";
 
 let videoSequence = 0;
 const video = (id: string, label: string, durationMinutes = 2, category: Program["category"] = "Breathing") => {
@@ -31,7 +31,7 @@ const plannedVideo = (id: string, title: string, category: Program["category"], 
   videoUrl: `/videos/${id}.mp4`,
 });
 
-const planned = (id: string, title: string, description: string, category: Program["category"], durationMinutes: number, tags: string[], recommendedWhen: string[], expectedBenefit: string, personas: ProgramPersona[]): Program => ({
+const planned = (id: string, title: string, description: string, category: Program["category"], durationMinutes: number, tags: string[], recommendedWhen: string[], expectedBenefit: string, personas: ProgramPersona[], recommendationMapping: ReflectionDimension[] = [category === "Movement" ? "Movement" : category === "Breathing" ? "Recovery" : category]) : Program => ({
   id, title, description, durationMinutes, tags, targetPersonas: personas, category,
   video: plannedVideo(id, title, category, durationMinutes),
   durationSeconds: durationMinutes * 60,
@@ -42,6 +42,7 @@ const planned = (id: string, title: string, description: string, category: Progr
   evidenceTag: "Content review pending", contentStatus: "planned", intensity: "LOW",
   scriptStatus: "script-ready",
   productionNotes: ["Egyszereplős iroda vagy home office jelenet", "Magyar, nyugodt voiceover", "Thumbnail és videó még szükséges"],
+  recommendationMapping,
 });
 
 // Content-ready placeholders keep the catalog and recommendation model extensible while new recordings are produced.
