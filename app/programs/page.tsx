@@ -1,7 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, Clock3, Leaf, Play, ShieldCheck } from "lucide-react";
 import { programs } from "@/lib/programs";
 import type { ProgramCategory } from "@/lib/programs";
+import { imageAssets } from "@/src/data/image-assets";
 
 const categories: Array<ProgramCategory | "All"> = ["All", "Breathing", "Focus", "Movement", "Recovery"];
 
@@ -10,7 +12,8 @@ export default function ProgramsPage() {
 }
 
 function ProgramCard({ program }: { program: (typeof programs)[number] }) {
-  return <Link href={`/programs/${program.id}`} className="group overflow-hidden rounded-4xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft"><div className={`relative flex h-48 items-end overflow-hidden p-5 ${categoryClass(program.category)}`}><div className="absolute -right-7 -top-8 h-36 w-36 rounded-full bg-white/20" /><div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white/80 text-ink shadow-sm transition group-hover:scale-105"><Play size={19} fill="currentColor" /></div><div className="relative ml-auto rounded-full bg-white/75 px-3 py-1 text-xs font-bold text-ink/70"><Clock3 size={13} className="mr-1 inline" /> {program.durationMinutes} perc</div></div><div className="p-6"><div className="text-xs font-bold uppercase tracking-[.14em] text-coral">{program.category}</div><h3 className="mt-2 text-xl font-semibold tracking-tight">{program.title}</h3><p className="mt-3 line-clamp-2 text-sm leading-6 text-ink/55">{program.description}</p><div className="mt-5 flex items-center justify-between text-sm font-bold"><span className="text-ink/45">{program.tags.slice(0, 2).join(" · ")}</span><ArrowUpRight size={17} className="text-coral" /></div></div></Link>;
+  const visual = { Breathing: imageAssets.breathing, Focus: imageAssets.checkin, Movement: imageAssets.movement, Recovery: imageAssets.habits }[program.category];
+  return <Link href={`/programs/${program.id}`} className="group overflow-hidden rounded-4xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-soft"><div className="relative flex h-48 items-end overflow-hidden p-5"><Image src={visual} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition group-hover:scale-105" /><div className="absolute inset-0 bg-ink/20" /><div className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white/80 text-ink shadow-sm transition group-hover:scale-105"><Play size={19} fill="currentColor" /></div><div className="relative ml-auto rounded-full bg-white/75 px-3 py-1 text-xs font-bold text-ink/70"><Clock3 size={13} className="mr-1 inline" /> {program.durationMinutes} perc</div></div><div className="p-6"><div className="text-xs font-bold uppercase tracking-[.14em] text-coral">{program.category}</div><h3 className="mt-2 text-xl font-semibold tracking-tight">{program.title}</h3><p className="mt-3 line-clamp-2 text-sm leading-6 text-ink/55">{program.description}</p><div className="mt-5 flex items-center justify-between text-sm font-bold"><span className="text-ink/45">{program.tags.slice(0, 2).join(" · ")}</span><ArrowUpRight size={17} className="text-coral" /></div></div></Link>;
 }
 
 function categoryClass(category: ProgramCategory) { return { Breathing: "bg-sage", Focus: "bg-sun/70", Movement: "bg-mint", Recovery: "bg-coral/60" }[category]; }
