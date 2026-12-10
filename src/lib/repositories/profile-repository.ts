@@ -1,0 +1,2 @@
+import { db } from "../db/client";
+export const ProfileRepository = { getByUserId: (userId: string) => db.profile.findUnique({ where: { userId }, include: { user: true } }), upsert: (userId: string, data: { currentPersona?: string; latestEnergyIndex?: number; currentStreak?: number; longestStreak?: number; minutesInvested?: number; programsCompleted?: number; assessmentsCompleted?: number }) => db.profile.upsert({ where: { userId }, create: { userId, ...data }, update: data }) };
