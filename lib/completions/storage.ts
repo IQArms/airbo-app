@@ -1,4 +1,5 @@
 import type { ProgramCompletion } from "./types";
+import { recordActivity } from "@/src/lib/activity";
 
 export const COMPLETIONS_STORAGE_KEY = "airbo:program-completions:v1";
 
@@ -15,6 +16,7 @@ export function loadProgramCompletions(): ProgramCompletion[] {
 export function saveProgramCompletion(completion: ProgramCompletion): ProgramCompletion[] {
   const next = [completion, ...loadProgramCompletions().filter((item) => item.id !== completion.id)];
   if (typeof window !== "undefined") window.localStorage.setItem(COMPLETIONS_STORAGE_KEY, JSON.stringify(next));
+  recordActivity("program_completed", { programId: completion.programId, minutes: completion.durationCompleted });
   return next;
 }
 

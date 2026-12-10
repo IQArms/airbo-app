@@ -12,6 +12,8 @@ import { getParticipationSummary, loadProgramCompletions, type ProgramCompletion
 import { ProgramHistoryCard } from "@/components/completion/ProgramHistoryCard";
 import { ProgramStreakCard } from "@/components/completion/ProgramStreakCard";
 import { WeeklyParticipationChart } from "@/components/completion/WeeklyParticipationChart";
+import { getRecentActivity, type ActivityEvent } from "@/src/lib/activity";
+import { RecentActivityFeed } from "@/components/activity/RecentActivityFeed";
 
 const windows: JourneyWindow[] = [7, 30, 90];
 
@@ -19,7 +21,8 @@ export default function JourneyPage() {
   const [history, setHistory] = useState<AssessmentSnapshot[]>(sampleHistory);
   const [completions, setCompletions] = useState<ProgramCompletion[]>([]);
   const [windowDays, setWindowDays] = useState<JourneyWindow>(30);
-  useEffect(() => { const stored = loadAssessmentHistory(); if (stored.length > 0) setHistory(stored); const refresh = () => setCompletions(loadProgramCompletions()); setCompletions(loadProgramCompletions()); window.addEventListener("airbo:completion-updated", refresh); return () => window.removeEventListener("airbo:completion-updated", refresh); }, []);
+  const [activity, setActivity] = useState<ActivityEvent[]>([]);
+  useEffect(() => { const stored = loadAssessmentHistory(); if (stored.length > 0) setHistory(stored); setActivity(getRecentActivity()); const refresh = () => { setCompletions(loadProgramCompletions()); setActivity(getRecentActivity()); }; setCompletions(loadProgramCompletions()); window.addEventListener("airbo:completion-updated", refresh); return () => window.removeEventListener("airbo:completion-updated", refresh); }, []);
   const visibleHistory = useMemo(() => filterHistoryByWindow(history, windowDays), [history, windowDays]);
   const current = visibleHistory[visibleHistory.length - 1];
   const previous = visibleHistory[visibleHistory.length - 2] ?? current;

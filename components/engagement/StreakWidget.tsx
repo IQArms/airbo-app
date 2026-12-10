@@ -1,0 +1,2 @@
+import { Flame } from "lucide-react"; import type { StreakState } from "@/src/lib/engagement";
+export function StreakWidget({ streak }: { streak: StreakState }) { return <div className="rounded-4xl bg-ink p-6 text-white"><div className="flex items-center gap-2 text-sm text-white/55"><Flame size={17} className="text-coral" /> Current Streak</div><div className="mt-3 text-4xl font-semibold">{streak.currentStreak} nap</div><p className="mt-2 text-sm text-white/50">Leghosszabb sorozat: {streak.longestStreak} nap</p></div>; }
