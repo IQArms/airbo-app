@@ -1,5 +1,5 @@
 import type { Milestone } from "./types"; import type { StreakState } from "./streak-engine";
-import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
+import { localStorageAccess } from "../persistence/local-storage-adapter";
 export const MILESTONES_KEY = "airbo:milestones:v1"; export const STREAK_KEY = "airbo:streak:v1";
 export function loadMilestones(): Milestone[] { if(typeof window==="undefined")return []; try{return JSON.parse(localStorageAccess.get(MILESTONES_KEY)||"[]") as Milestone[]}catch{return []} }
 export function saveMilestones(items: Milestone[]) { if(typeof window!=="undefined") localStorageAccess.set(MILESTONES_KEY,JSON.stringify(items)); return items; }

@@ -1,5 +1,5 @@
 import type { AirBoMember } from "./types";
-import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
+import { localStorageAccess } from "../../src/lib/persistence/local-storage-adapter";
 
 export const MEMBER_KEY = "airbo:member:v1";
 export const SESSION_KEY = "airbo:session:v1";

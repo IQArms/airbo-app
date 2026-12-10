@@ -2,7 +2,7 @@ import type { AssessmentHandoff } from "@/lib/assessment/handoff-storage";
 import { saveAssessmentSnapshot } from "@/lib/journey/storage";
 import { clearAssessmentHandoff } from "@/lib/assessment/handoff-storage";
 import { trackEvent } from "@/lib/analytics/local-events";
-import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
+import { localStorageAccess } from "../../src/lib/persistence/local-storage-adapter";
 
 export const IMPORTED_ASSESSMENT_KEY = "airbo:imported-assessment:v1";
 export const RECOMMENDATION_HISTORY_KEY = "airbo:recommendation-history:v1";

@@ -1,5 +1,5 @@
 import type { ProgramCompletion } from "./types";
-import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
+import { localStorageAccess } from "../../src/lib/persistence/local-storage-adapter";
 import { recordActivity } from "@/src/lib/activity";
 
 export const COMPLETIONS_STORAGE_KEY = "airbo:program-completions:v1";

@@ -1,6 +1,6 @@
 import type { AssessmentOutput, Recommendation } from "./types";
 import type { DailyProgram } from "./types";
-import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
+import { localStorageAccess } from "../../src/lib/persistence/local-storage-adapter";
 
 export const ASSESSMENT_HANDOFF_KEY = "airbo:assessment-handoff:v1";
 export interface AssessmentHandoff { completedAt: string; assessmentResult: AssessmentOutput; recommendations: Recommendation[]; dailyProgram: DailyProgram; }

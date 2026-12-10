@@ -1,5 +1,5 @@
 import type { AssessmentSnapshot, JourneyWindow } from "./types";
-import { localStorageAccess } from "@/src/lib/persistence/local-storage-adapter";
+import { localStorageAccess } from "../../src/lib/persistence/local-storage-adapter";
 
 export const JOURNEY_STORAGE_KEY = "airbo:assessment-history:v1";
 
