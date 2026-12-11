@@ -9,6 +9,8 @@ export interface VideoMetadata {
   accessibilityLabel: string;
   durationSeconds?: number;
   videoUrl?: string;
+  captionsUrl?: string;
+  transcript?: string;
 }
 
 export interface Program {
@@ -37,4 +39,5 @@ export interface Program {
   recommendationMapping?: ReflectionDimension[];
   assetSlug?: string;
   intensity?: "LOW" | "MODERATE";
+  transcript?: string;
 }

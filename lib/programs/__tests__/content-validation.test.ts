@@ -25,4 +25,10 @@ describe("program content validation", () => {
     };
     expect(validateProgramForPublish(published)).toEqual({ valid: true, errors: [] });
   });
+
+  it("requires an accessible video label", () => {
+    const incomplete = { ...programs[0], video: { ...programs[0].video, accessibilityLabel: "" } };
+    const result = validateProgramForPublish({ ...incomplete, contentStatus: "ready", videoUrl: "/videos/complete.mp4", thumbnail: "/images/complete.png", programPurpose: "Purpose", recommendedWhen: ["Feladatváltáskor"], expectedBenefit: ["Benefit"], safetyNotes: "Stop if uncomfortable.", recommendationMapping: ["Focus"], scriptStatus: "recorded" });
+    expect(result.errors).toContain("Hiányzik a videó hozzáférhetőségi címkéje.");
+  });
 });
