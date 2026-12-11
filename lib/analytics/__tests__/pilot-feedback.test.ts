@@ -1,0 +1,3 @@
+import { describe, expect, it } from "vitest";
+import { aggregateProgramFeedback, feedbackToCsv } from "../../pilot-feedback-analytics";
+describe("pilot feedback analytics", () => { it("aggregates ratings and usefulness", () => { const result=aggregateProgramFeedback([{id:"1",programId:"p1",relevance:5,useful:"yes",createdAt:""},{id:"2",programId:"p1",relevance:3,useful:"partly",createdAt:""}]); expect(result[0]).toMatchObject({responses:2,averageRelevance:4,usefulRate:50,partlyRate:50}); }); it("exports summary csv", () => { expect(feedbackToCsv([{programId:"p1",responses:2,averageRelevance:4,usefulRate:50,partlyRate:50,notUsefulRate:0}])).toContain("p1,2,4,50%,50%,0%"); }); });
