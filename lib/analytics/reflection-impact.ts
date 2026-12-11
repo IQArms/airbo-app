@@ -1,0 +1,17 @@
+export type ReflectionCohort = "high-improvement" | "moderate-improvement" | "stable" | "declining";
+export interface ReflectionOutcomeRecord { userId: string; baseline: number; latest: number; categoryDeltas: Record<string, number>; }
+export interface ProgramParticipationRecord { userId: string; programId: string; started: boolean; completed: boolean; practiced: boolean; }
+export interface ReflectionImpact { programId: string; usersStarted: number; usersCompleted: number; usersPracticed: number; highImprovementUsers: number; moderateImprovementUsers: number; stableUsers: number; decliningUsers: number; highImprovementUsageRate: number; averageCategoryDelta: Record<string, number>; programValueScore: number; }
+
+export function classifyReflectionDelta(delta: number): ReflectionCohort { if (delta >= 5) return "high-improvement"; if (delta >= 2) return "moderate-improvement"; if (delta > -2) return "stable"; return "declining"; }
+export function calculateProgramValueScore(acceptanceRate: number, completionRate: number, practiceCompletionRate: number, highImprovementUsageRate: number) { return Math.round((acceptanceRate + completionRate + practiceCompletionRate + highImprovementUsageRate) / 4); }
+
+export function aggregateReflectionImpact(participation: ProgramParticipationRecord[], outcomes: ReflectionOutcomeRecord[], rates: Record<string, { acceptanceRate: number; completionRate: number; practiceCompletionRate: number }> = {}): ReflectionImpact[] {
+  const outcomeByUser = new Map(outcomes.map((outcome) => [outcome.userId, outcome]));
+  return [...new Set(participation.map((item) => item.programId))].map((programId) => {
+    const records = participation.filter((item) => item.programId === programId); const practiced = records.filter((item) => item.practiced); const cohorts = practiced.map((item) => ({ cohort: classifyReflectionDelta((outcomeByUser.get(item.userId)?.latest ?? 0) - (outcomeByUser.get(item.userId)?.baseline ?? 0)), outcome: outcomeByUser.get(item.userId) })).filter((item) => item.outcome);
+    const averageCategoryDelta = Object.fromEntries([...new Set(cohorts.flatMap((item) => Object.keys(item.outcome!.categoryDeltas)))].map((key) => { const values = cohorts.map((item) => item.outcome!.categoryDeltas[key]).filter((value) => typeof value === "number"); return [key, values.length ? Math.round((values.reduce((sum, value) => sum + value, 0) / values.length) * 10) / 10 : 0]; }));
+    const high = cohorts.filter((item) => item.cohort === "high-improvement").length; const rate = rates[programId] ?? { acceptanceRate: 0, completionRate: 0, practiceCompletionRate: 0 };
+    return { programId, usersStarted: new Set(records.filter((item) => item.started).map((item) => item.userId)).size, usersCompleted: new Set(records.filter((item) => item.completed).map((item) => item.userId)).size, usersPracticed: new Set(practiced.map((item) => item.userId)).size, highImprovementUsers: high, moderateImprovementUsers: cohorts.filter((item) => item.cohort === "moderate-improvement").length, stableUsers: cohorts.filter((item) => item.cohort === "stable").length, decliningUsers: cohorts.filter((item) => item.cohort === "declining").length, highImprovementUsageRate: practiced.length ? Math.round((high / practiced.length) * 100) : 0, averageCategoryDelta, programValueScore: calculateProgramValueScore(rate.acceptanceRate, rate.completionRate, rate.practiceCompletionRate, practiced.length ? (high / practiced.length) * 100 : 0) };
+  });
+}
