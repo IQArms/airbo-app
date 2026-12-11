@@ -22,6 +22,7 @@ model User {
   milestones    Milestone[]
   recommendations RecommendationHistory[]
   journey       EnergyJourney?
+  feedback      ProgramFeedback[]
 }
 
 model Profile {
@@ -132,4 +133,17 @@ model ContentAsset {
   duration       Int?
   tags           Json
   targetPersonas Json
+}
+
+model ProgramFeedback {
+  id         String   @id
+  userId     String
+  programId  String
+  relevance  Int
+  useful     String
+  note       String?
+  createdAt  DateTime @default(now())
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([programId, createdAt])
+  @@index([userId, createdAt])
 }
