@@ -43,4 +43,10 @@ describe("Video Program Library v1", () => {
     expect(programs.filter((program) => program.contentStatus === "planned").every((program) => program.scriptStatus === "script-ready")).toBe(true);
     expect(programs.every((program) => (program.recommendationMapping?.length ?? 0) > 0)).toBe(true);
   });
+
+  it("uses catalog recommendation mappings when ranking programs", () => {
+    const result = recommendPrograms("Recovery Needed", { energy: 55, focus: 70, recovery: 20, movement: 60, stressLoad: 80 });
+    expect(result.length).toBe(3);
+    expect(result.some((program) => program.recommendationMapping?.includes("Recovery"))).toBe(true);
+  });
 });
