@@ -1,0 +1,7 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import { loadProgramFeedback, type ProgramFeedback } from "@/lib/pilot-feedback";
+import { programs } from "@/lib/programs";
+export default function PilotFeedbackPage() { const [items,setItems]=useState<ProgramFeedback[]>([]); useEffect(()=>setItems(loadProgramFeedback()),[]); return <main className="min-h-screen bg-mist p-6 lg:p-10"><div className="mx-auto max-w-5xl"><Link href="/admin/pilot" className="inline-flex items-center gap-2 text-sm font-bold text-ink/60"><ArrowLeft size={16}/> Pilot dashboard</Link><h1 className="mt-8 text-4xl font-semibold">Pilot feedback</h1><p className="mt-3 text-ink/60">A programokhoz érkezett visszajelzések helyi, anonim összesítése.</p><section className="mt-8 space-y-3">{items.slice().reverse().map((item)=><article key={item.id} className="rounded-3xl bg-white p-5 shadow-soft"><div className="flex flex-wrap justify-between gap-3"><h2 className="font-semibold">{programs.find((program)=>program.id===item.programId)?.title ?? item.programId}</h2><span className="text-sm font-bold">Relevancia: {item.relevance}/5</span></div><p className="mt-2 text-sm text-ink/60">Hasznos volt: {item.useful === "yes" ? "Igen" : item.useful === "partly" ? "Részben" : "Nem"}</p>{item.note&&<p className="mt-3 rounded-2xl bg-mist p-3 text-sm">{item.note}</p>}</article>)}{!items.length&&<div className="rounded-3xl bg-white p-6 text-sm text-ink/55">Még nincs pilot visszajelzés.</div>}</section></div></main>; }
