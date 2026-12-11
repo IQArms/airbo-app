@@ -67,4 +67,10 @@ programs.push(
   planned("recovery-overload-reset", "Overload Recovery", "Ötperces munkaritmus-reset, amikor túl sok szál fut párhuzamosan.", "Recovery", 5, ["recovery", "workload", "reset"], ["Túlterhelt napokon", "Sok párhuzamos feladatnál"], "Átláthatóbb következő lépés.", ["Recovery Needed", "Focus Builder"]),
 );
 
+for (const program of programs) {
+  if (!program.recommendationMapping) {
+    program.recommendationMapping = [program.category === "Movement" ? "Movement" : program.category === "Breathing" ? "Recovery" : program.category];
+  }
+}
+
 export function getProgramById(id: string) { return programs.find((program) => program.id === id); }
