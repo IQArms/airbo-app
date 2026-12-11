@@ -35,5 +35,6 @@ export interface Program {
   scriptStatus?: "not-started" | "script-ready" | "recorded" | "published";
   productionNotes?: string[];
   recommendationMapping?: ReflectionDimension[];
+  assetSlug?: string;
   intensity?: "LOW" | "MODERATE";
 }

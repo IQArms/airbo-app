@@ -73,4 +73,17 @@ for (const program of programs) {
   }
 }
 
+const activationAssetSlugs: Record<string, string> = {
+  "movement-neck-reset": "posture-reset",
+  "breath-physiological-sigh": "meeting-recovery",
+  "breath-box-breathing": "focus-breath",
+  "focus-context-switch-reset": "context-switching-reset",
+  "recovery-screen-fatigue": "screen-fatigue-recovery",
+  "recovery-overload-reset": "overload-recovery",
+};
+
+for (const program of programs) {
+  if (activationAssetSlugs[program.id]) program.assetSlug = activationAssetSlugs[program.id];
+}
+
 export function getProgramById(id: string) { return programs.find((program) => program.id === id); }
