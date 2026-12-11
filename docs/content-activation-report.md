@@ -4,12 +4,12 @@ Generated from the repository asset gate. A program csak akkor válthat publishe
 
 | Program | Script Ready | Thumbnail Ready | Video Ready | Publication Ready |
 |---|---:|---:|---:|---:|
-| Posture Reset | yes | no | no | no |
-| Meeting Recovery | yes | no | no | no |
-| Focus Breath | yes | no | no | no |
-| Context Switching Reset | yes | no | no | no |
-| Screen Fatigue Recovery | yes | no | no | no |
-| Overload Recovery | yes | no | no | no |
+| Posture Reset | yes | yes | no | no |
+| Meeting Recovery | yes | yes | no | no |
+| Focus Breath | yes | yes | no | no |
+| Context Switching Reset | yes | yes | no | no |
+| Screen Fatigue Recovery | yes | yes | no | no |
+| Overload Recovery | yes | yes | no | no |
 
 ## Expected asset paths
 
@@ -20,4 +20,4 @@ Generated from the repository asset gate. A program csak akkor válthat publishe
 - `public/images/airbo/screen-fatigue-recovery.png` → `public/videos/airbo-short-15.mp4`
 - `public/images/airbo/overload-recovery.png` → `public/videos/airbo-short-16.mp4`
 
-Amíg az assetek hiányoznak, a programok `planned` állapotban maradnak. A repository nem publikál automatikusan hiányos tartalmat.
+A hat thumbnail elkészült és bekerült a repositoryba. A hat videó még hiányzik, ezért a programok továbbra is `planned` állapotban maradnak. A repository nem publikál automatikusan hiányos tartalmat.

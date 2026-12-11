@@ -83,7 +83,17 @@ const activationAssetSlugs: Record<string, string> = {
 };
 
 for (const program of programs) {
-  if (activationAssetSlugs[program.id]) program.assetSlug = activationAssetSlugs[program.id];
+  if (activationAssetSlugs[program.id]) {
+    const slug = activationAssetSlugs[program.id];
+    const videoNumber = { "posture-reset": 11, "meeting-recovery": 12, "focus-breath": 13, "context-switching-reset": 14, "screen-fatigue-recovery": 15, "overload-recovery": 16 }[slug];
+    const videoPath = `/videos/airbo-short-${String(videoNumber).padStart(2, "0")}.mp4`;
+    program.assetSlug = slug;
+    program.thumbnail = `/images/airbo/${slug}.png`;
+    program.video.thumbnail = program.thumbnail;
+    program.videoUrl = videoPath;
+    program.video.videoPath = videoPath;
+    program.video.videoUrl = videoPath;
+  }
 }
 
 export function getProgramById(id: string) { return programs.find((program) => program.id === id); }
