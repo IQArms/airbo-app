@@ -16,9 +16,9 @@ const items = [
   { href: "/activity", label: "Aktivitás" },
 ];
 
-export function MainNavigation() {
+export function MainNavigation({ initialEmail }: { initialEmail?: string | null }) {
   const pathname = usePathname();
-  const [email, setEmail] = useState<string | null>(null);
+  const [email, setEmail] = useState<string | null>(initialEmail ?? null);
 
   useEffect(() => {
     fetch("/api/auth/session", { credentials: "include" })

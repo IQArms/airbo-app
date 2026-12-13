@@ -6,12 +6,13 @@ import { ProgramFeedbackFromPath } from "@/components/feedback/ProgramFeedbackPr
 import { PlatformDisclaimer } from "@/components/trust/PlatformDisclaimer";
 import { ReflectionRetestWidget } from "@/components/reflection/ReflectionRetestWidget";
 import { MainNavigation } from "@/components/navigation/MainNavigation";
+import { auth } from "@/src/lib/auth/auth";
 
 export const metadata: Metadata = {
   title: "Air-Bo Energiaintelligencia",
   description: "Energiafelismerések jobb munkanapokhoz, beépített adatvédelemmel.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="hu"><body><MainNavigation/>{children}<ProgramFeedbackFromPath/><ReflectionRetestWidget/><PlatformDisclaimer/><Analytics/><SpeedInsights/></body></html>;
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="hu"><body><MainNavigation initialEmail={(await auth())?.user?.email}/>{children}<ProgramFeedbackFromPath/><ReflectionRetestWidget/><PlatformDisclaimer/><Analytics/><SpeedInsights/></body></html>;
 }
