@@ -3,7 +3,7 @@ type WelcomeEmailInput = { name: string; email: string };
 export async function sendWelcomeEmail({ name, email }: WelcomeEmailInput) {
   const apiKey = process.env.RESEND_API_KEY;
   const from = process.env.EMAIL_FROM;
-  const replyTo = process.env.EMAIL_REPLY_TO;
+  const replyTo = process.env.EMAIL_REPLY_TO ?? "airbo.platform@gmail.com";
   if (!apiKey || !from) return { sent: false, skipped: true } as const;
 
   const response = await fetch("https://api.resend.com/emails", {
