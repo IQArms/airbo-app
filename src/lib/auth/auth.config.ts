@@ -1,2 +1,8 @@
 import type { NextAuthConfig } from "next-auth";
-export default { pages: { signIn: "/login" }, session: { strategy: "jwt" }, callbacks: { authorized({ auth, request }) { const protectedPath = ["/app", "/journey", "/activity", "/programs", "/recommendations", "/profile"].some((path) => request.nextUrl.pathname.startsWith(path)); return !protectedPath || Boolean(auth?.user); }, jwt({ token, user }) { if (user) token.userId = user.id; return token; }, session({ session, token }) { if (session.user) session.user.id = String(token.userId ?? token.sub); return session; } }, providers: [] } satisfies NextAuthConfig;
+
+function isAdminEmail(email?: string | null) {
+  if (!email) return false;
+  return (process.env.ADMIN_EMAILS ?? "").split(",").map((item) => item.trim().toLowerCase()).filter(Boolean).includes(email.toLowerCase());
+}
+
+export default { pages: { signIn: "/login" }, session: { strategy: "jwt" }, callbacks: { authorized({ auth, request }) { const pathname = request.nextUrl.pathname; const adminPath = pathname.startsWith("/admin"); const protectedPath = ["/app", "/journey", "/activity", "/programs", "/recommendations", "/profile"].some((path) => pathname.startsWith(path)); if (adminPath) return Boolean(auth?.user && isAdminEmail(auth.user.email)); return !protectedPath || Boolean(auth?.user); }, jwt({ token, user }) { if (user) token.userId = user.id; const email = user?.email ?? token.email; token.role = isAdminEmail(email) ? "admin" : "user"; return token; }, session({ session, token }) { if (session.user) { session.user.id = String(token.userId ?? token.sub); (session.user as typeof session.user & { role?: string }).role = String(token.role ?? "user"); } return session; } }, providers: [] } satisfies NextAuthConfig;
