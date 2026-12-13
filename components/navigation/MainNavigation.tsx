@@ -1,0 +1,37 @@
+"use client";
+
+import Link from "next/link";
+import { Leaf } from "lucide-react";
+import { usePathname } from "next/navigation";
+
+const items = [
+  { href: "/", label: "Kezdőlap", exact: true },
+  { href: "/assessment", label: "Felmérés" },
+  { href: "/programs", label: "Programok" },
+  { href: "/videos", label: "Videótár" },
+  { href: "/recommendations", label: "Ajánlások" },
+  { href: "/journey", label: "Fejlődési út" },
+  { href: "/activity", label: "Aktivitás" },
+];
+
+export function MainNavigation() {
+  const pathname = usePathname();
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-ink/10 bg-mist/95 shadow-sm backdrop-blur">
+      <div className="mx-auto flex max-w-[1440px] items-center gap-5 px-4 py-3 sm:px-6 lg:px-10">
+        <Link href="/" aria-label="Air-Bo kezdőlap" className="flex shrink-0 items-center gap-2.5">
+          <span className="grid h-9 w-9 place-items-center rounded-xl bg-ink text-mint"><Leaf size={18} /></span>
+          <span className="hidden text-base font-bold tracking-tight sm:block">air-bo</span>
+        </Link>
+        <nav aria-label="Fő navigáció" className="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto py-0.5">
+          {items.map((item) => {
+            const active = item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition ${active ? "bg-ink text-white" : "text-ink/60 hover:bg-white hover:text-ink"}`}>{item.label}</Link>;
+          })}
+        </nav>
+        <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>
+      </div>
+    </header>
+  );
+}
