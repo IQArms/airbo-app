@@ -7,8 +7,8 @@ import { PlatformDisclaimer } from "@/components/trust/PlatformDisclaimer";
 import { ReflectionRetestWidget } from "@/components/reflection/ReflectionRetestWidget";
 
 export const metadata: Metadata = {
-  title: "Air-Bo Energy Platform",
-  description: "Energy intelligence for better workdays, with privacy built in.",
+  title: "Air-Bo Energiaintelligencia",
+  description: "Energiafelismerések jobb munkanapokhoz, beépített adatvédelemmel.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
