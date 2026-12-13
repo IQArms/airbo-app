@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Leaf } from "lucide-react";
+import { Leaf, LogOut } from "lucide-react";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { signOut } from "next-auth/react";
 
 const items = [
   { href: "/", label: "Kezdőlap", exact: true },
@@ -16,6 +18,14 @@ const items = [
 
 export function MainNavigation() {
   const pathname = usePathname();
+  const [email, setEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    fetch("/api/auth/session", { credentials: "include" })
+      .then((response) => response.ok ? response.json() : null)
+      .then((session) => setEmail(session?.user?.email ?? null))
+      .catch(() => setEmail(null));
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-ink/10 bg-mist/95 shadow-sm backdrop-blur">
@@ -30,7 +40,7 @@ export function MainNavigation() {
             return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition ${active ? "bg-ink text-white" : "text-ink/60 hover:bg-white hover:text-ink"}`}>{item.label}</Link>;
           })}
         </nav>
-        <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>
+        {email ? <div className="flex shrink-0 items-center gap-2"><Link href="/app" className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-white sm:block">Dashboard</Link><button type="button" aria-label="Kijelentkezés" title="Kijelentkezés" onClick={() => signOut({ callbackUrl: "/" })} className="rounded-full border border-ink/10 bg-white p-2 text-ink/70"><LogOut size={17} /></button></div> : <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>}
       </div>
     </header>
   );

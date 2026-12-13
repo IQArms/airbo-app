@@ -1,0 +1,23 @@
+"use client";
+
+import { FormEvent, useEffect, useState } from "react";
+
+type Message = { id: string; subject: string; from: string; date: string; snippet: string };
+
+export default function MailInbox({ enabled }: { enabled: boolean }) {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [selected, setSelected] = useState<Message | null>(null);
+  const [status, setStatus] = useState("Betöltés…");
+  const [sending, setSending] = useState(false);
+
+  useEffect(() => { if (!enabled) { setStatus("A Gmail kapcsolat még nincs aktiválva."); return; } fetch("/api/admin/mail").then(async (response) => { const data = await response.json(); if (!response.ok) throw new Error(data.error); setMessages(data.messages ?? []); setStatus(data.error ? "A levelek most nem érhetők el." : ""); }).catch(() => setStatus("A Gmail inbox nem érhető el. Ellenőrizd a refresh tokent.")); }, [enabled]);
+
+  async function send(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setSending(true); setStatus("");
+    const form = new FormData(event.currentTarget);
+    const response = await fetch("/api/admin/mail/send", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ to: form.get("to"), subject: form.get("subject"), body: form.get("body") }) });
+    setSending(false); setStatus(response.ok ? "A válasz elküldve." : "A válasz küldése nem sikerült."); if (response.ok) event.currentTarget.reset();
+  }
+
+  return <section className="mt-6 grid gap-6 lg:grid-cols-[1fr_1.2fr]"><div className="rounded-3xl bg-white p-6 shadow-soft"><div className="flex items-center justify-between"><h2 className="text-xl font-semibold">Beérkezett levelek</h2><button className="rounded-full border border-ink/15 px-3 py-1 text-sm" onClick={() => location.reload()}>Frissítés</button></div>{status && <p className="mt-4 text-sm text-ink/60">{status}</p>}<div className="mt-4 divide-y divide-ink/10">{messages.map((message) => <button key={message.id} onClick={() => setSelected(message)} className="block w-full py-4 text-left hover:bg-mist"><p className="font-semibold">{message.subject}</p><p className="mt-1 text-sm text-ink/60">{message.from}</p><p className="mt-1 truncate text-sm text-ink/45">{message.snippet}</p></button>)}{enabled && !messages.length && !status && <p className="py-6 text-sm text-ink/55">Nincs új beérkező levél.</p>}</div></div><div className="rounded-3xl bg-white p-6 shadow-soft"><h2 className="text-xl font-semibold">Válasz küldése</h2><form onSubmit={send} className="mt-4 space-y-3"><input name="to" required type="email" defaultValue={selected?.from.match(/<([^>]+)>/)?.[1] ?? ""} placeholder="Címzett email címe" className="w-full rounded-xl border border-ink/15 p-3" /><input name="subject" required defaultValue={selected ? `Re: ${selected.subject}` : ""} placeholder="Tárgy" className="w-full rounded-xl border border-ink/15 p-3" /><textarea name="body" required placeholder="Üzenet" rows={10} className="w-full rounded-xl border border-ink/15 p-3" /><button disabled={sending || !enabled} className="rounded-full bg-ink px-5 py-3 font-semibold text-white disabled:opacity-40">{sending ? "Küldés…" : "Válasz küldése"}</button></form></div></section>;
+}

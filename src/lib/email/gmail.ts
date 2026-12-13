@@ -19,7 +19,12 @@ export async function listInboxMessages() {
   const response = await fetch(`${gmailBase}/messages?maxResults=25&labelIds=INBOX`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
   if (!response.ok) throw new Error("GMAIL_LIST_FAILED");
   const data = await response.json() as { messages?: { id: string; threadId: string }[] };
-  return Promise.all((data.messages ?? []).map(async (message) => { const detail = await fetch(`${gmailBase}/messages/${message.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" }); return detail.json(); }));
+  return Promise.all((data.messages ?? []).map(async (message) => {
+    const detail = await fetch(`${gmailBase}/messages/${message.id}?format=metadata&metadataHeaders=Subject&metadataHeaders=From&metadataHeaders=Date`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+    const item = await detail.json() as { id: string; threadId: string; snippet?: string; payload?: { headers?: { name: string; value: string }[] } };
+    const headers = Object.fromEntries((item.payload?.headers ?? []).map((header) => [header.name.toLowerCase(), header.value]));
+    return { id: item.id, threadId: item.threadId, subject: headers.subject ?? "(Nincs tárgy)", from: headers.from ?? "Ismeretlen feladó", date: headers.date ?? "", snippet: item.snippet ?? "" };
+  }));
 }
 
 export async function sendGmailMessage(to: string, subject: string, body: string) {
