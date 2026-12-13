@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { db } from "@/src/lib/db/client";
 import { hashPassword, isValidPassword } from "@/src/lib/auth/password";
+import { sendWelcomeEmail } from "@/src/lib/email/resend";
 
 const bodySchema = z.object({ name: z.string().trim().min(1).max(80), email: z.string().email(), password: z.string().min(8) });
 type TransactionInput = Parameters<typeof db.$transaction>[0];
@@ -28,5 +29,6 @@ export async function POST(request: Request) {
     }
     return created;
   });
+  try { await sendWelcomeEmail({ name: user.name ?? "Air-Bo tag", email: user.email }); } catch (error) { console.error("Welcome email could not be sent", error); }
   return NextResponse.json({ id: user.id, email: user.email, profileId: user.profile?.id, imported: Boolean(handoff?.assessmentResult) }, { status: 201 });
 }
