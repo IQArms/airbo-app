@@ -1,6 +1,7 @@
 import { auth } from "@/src/lib/auth/auth";
 import { db } from "@/src/lib/db/client";
 import { hasFeature, normalizePlan, type AccessFeature } from "./plans";
+import { redirect } from "next/navigation";
 
 export async function getCurrentAccess() {
   const session = await auth();
@@ -14,4 +15,11 @@ export async function getCurrentAccess() {
 export async function canAccess(feature: AccessFeature) {
   const access = await getCurrentAccess();
   return access.authenticated && hasFeature(access.plan, feature, access.entitlements);
+}
+
+export async function requireFeature(feature: AccessFeature, returnTo = "/app") {
+  const access = await getCurrentAccess();
+  if (!access.authenticated) redirect(`/login?callbackUrl=${encodeURIComponent(returnTo)}`);
+  if (!hasFeature(access.plan, feature, access.entitlements)) redirect(`/app?upgrade=${feature}`);
+  return access;
 }
