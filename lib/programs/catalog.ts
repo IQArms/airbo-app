@@ -1,8 +1,9 @@
 import type { Program, ProgramPersona, ReflectionDimension } from "./types";
 
 let videoSequence = 0;
+let plannedVideoSequence = 12;
 const video = (id: string, label: string, durationMinutes = 2, category: Program["category"] = "Breathing") => {
-  const index = Math.min(10, ++videoSequence);
+  const index = ++videoSequence;
   const videoUrl = `/videos/airbo-short-${String(index).padStart(2, "0")}.mp4`;
   return { videoPath: videoUrl, thumbnail: `/programs/${id}.jpg`, provider: "local" as const, accessibilityLabel: label, durationSeconds: durationMinutes * 60, videoUrl };
 };
@@ -23,27 +24,30 @@ export const programs: Program[] = [
 ];
 
 const plannedVideo = (id: string, title: string, category: Program["category"], durationMinutes: number): Program["video"] => ({
-  videoPath: "/videos/coming-soon.mp4",
+  videoPath: `/videos/airbo-short-${String(++plannedVideoSequence).padStart(2, "0")}.mp4`,
   thumbnail: `/images/airbo/${category === "Movement" ? "movement-reset" : category === "Breathing" ? "breathing-pause" : category === "Focus" ? "checkin-energy-reflection" : "habit-building"}.png`,
   provider: "local",
   accessibilityLabel: `${title} – tervezett Air-Bo program`,
   durationSeconds: durationMinutes * 60,
-  videoUrl: `/videos/${id}.mp4`,
+  videoUrl: `/videos/airbo-short-${String(plannedVideoSequence).padStart(2, "0")}.mp4`,
 });
 
-const planned = (id: string, title: string, description: string, category: Program["category"], durationMinutes: number, tags: string[], recommendedWhen: string[], expectedBenefit: string, personas: ProgramPersona[], recommendationMapping: ReflectionDimension[] = [category === "Movement" ? "Movement" : category === "Breathing" ? "Recovery" : category]) : Program => ({
+const planned = (id: string, title: string, description: string, category: Program["category"], durationMinutes: number, tags: string[], recommendedWhen: string[], expectedBenefit: string, personas: ProgramPersona[], recommendationMapping: ReflectionDimension[] = [category === "Movement" ? "Movement" : category === "Breathing" ? "Recovery" : category]): Program => {
+  const programVideo = plannedVideo(id, title, category, durationMinutes);
+  return {
   id, title, description, durationMinutes, tags, targetPersonas: personas, category,
-  video: plannedVideo(id, title, category, durationMinutes),
+  video: programVideo,
   durationSeconds: durationMinutes * 60,
   thumbnail: `/images/airbo/${category === "Movement" ? "movement-reset" : category === "Breathing" ? "breathing-pause" : category === "Focus" ? "checkin-energy-reflection" : "habit-building"}.png`,
-  videoUrl: `/videos/${id}.mp4`, personaTags: personas, energyTags: tags,
+  videoUrl: programVideo.videoUrl, personaTags: personas, energyTags: tags,
   purpose: description, programPurpose: description, recommendedWhen,
   expectedBenefit: [expectedBenefit], safetyNotes: "Ez a program általános munkahelyi jólléti és energiamenedzsment célokat szolgál. Nem egészségügyi kezelés, rehabilitáció vagy terápia. Ha fájdalmat, szédülést vagy rosszullétet tapasztalsz, szakítsd meg a gyakorlatot.",
   evidenceTag: "Content review pending", contentStatus: "planned", intensity: "LOW",
   scriptStatus: "script-ready",
   productionNotes: ["Egyszereplős iroda vagy home office jelenet", "Magyar, nyugodt voiceover", "Thumbnail és videó még szükséges"],
   recommendationMapping,
-});
+  };
+};
 
 // Content-ready placeholders keep the catalog and recommendation model extensible while new recordings are produced.
 programs.push(
@@ -85,14 +89,9 @@ const activationAssetSlugs: Record<string, string> = {
 for (const program of programs) {
   if (activationAssetSlugs[program.id]) {
     const slug = activationAssetSlugs[program.id];
-    const videoNumber = { "posture-reset": 11, "meeting-recovery": 12, "focus-breath": 13, "context-switching-reset": 14, "screen-fatigue-recovery": 15, "overload-recovery": 16 }[slug];
-    const videoPath = `/videos/airbo-short-${String(videoNumber).padStart(2, "0")}.mp4`;
     program.assetSlug = slug;
     program.thumbnail = `/images/airbo/${slug}.png`;
     program.video.thumbnail = program.thumbnail;
-    program.videoUrl = videoPath;
-    program.video.videoPath = videoPath;
-    program.video.videoUrl = videoPath;
   }
 }
 
