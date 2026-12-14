@@ -17,10 +17,11 @@ const items = [
   { href: "/profile", label: "Profil" },
 ];
 
-export function MainNavigation({ initialEmail, initialRole }: { initialEmail?: string | null; initialRole?: string | null }) {
+export function MainNavigation({ initialEmail, initialRole, initialPlan }: { initialEmail?: string | null; initialRole?: string | null; initialPlan?: string | null }) {
   const pathname = usePathname();
   const [email, setEmail] = useState<string | null>(initialEmail ?? null);
   const [role, setRole] = useState<string | null>(initialRole ?? null);
+  const [plan] = useState<string | null>(initialPlan ?? null);
 
   useEffect(() => {
     fetch("/api/auth/session", { credentials: "include" })
@@ -43,7 +44,7 @@ export function MainNavigation({ initialEmail, initialRole }: { initialEmail?: s
           })}
           {role === "admin" && <><Link href="/admin/system" aria-current={pathname.startsWith("/admin") ? "page" : undefined} className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition ${pathname.startsWith("/admin") ? "bg-coral text-white" : "text-coral hover:bg-white"}`}>Admin</Link><Link href="/admin/users" className="shrink-0 rounded-full px-3 py-2 text-sm font-semibold text-coral hover:bg-white">Jogosultságok</Link></>}
         </nav>
-        {email ? <div className="flex shrink-0 items-center gap-2"><span className="hidden max-w-[180px] truncate text-xs text-ink/45 lg:block" title={email}>{email}</span>{pathname !== "/app" && <Link href="/app" className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-white sm:block">Irányítópult</Link>}<button type="button" aria-label="Kijelentkezés" title="Kijelentkezés" onClick={() => signOut({ callbackUrl: "/" })} className="rounded-full border border-ink/10 bg-white p-2 text-ink/70"><LogOut size={17} /></button></div> : <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>}
+        {email ? <div className="flex shrink-0 items-center gap-2"><span className="hidden rounded-full bg-mint/50 px-3 py-1 text-xs font-bold capitalize text-ink/70 lg:block">{plan ?? "free"}</span><span className="hidden max-w-[180px] truncate text-xs text-ink/45 xl:block" title={email}>{email}</span>{pathname !== "/app" && <Link href="/app" className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-white sm:block">Irányítópult</Link>}<button type="button" aria-label="Kijelentkezés" title="Kijelentkezés" onClick={() => signOut({ callbackUrl: "/" })} className="rounded-full border border-ink/10 bg-white p-2 text-ink/70"><LogOut size={17} /></button></div> : <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>}
       </div>
     </header>
   );
