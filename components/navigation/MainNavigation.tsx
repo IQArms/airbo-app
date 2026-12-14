@@ -14,6 +14,7 @@ const items = [
   { href: "/recommendations", label: "Ajánlások" },
   { href: "/journey", label: "Fejlődési út" },
   { href: "/activity", label: "Aktivitás" },
+  { href: "/profile", label: "Profil" },
 ];
 
 export function MainNavigation({ initialEmail, initialRole }: { initialEmail?: string | null; initialRole?: string | null }) {
