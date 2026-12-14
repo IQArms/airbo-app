@@ -20,6 +20,6 @@ export async function canAccess(feature: AccessFeature) {
 export async function requireFeature(feature: AccessFeature, returnTo = "/app") {
   const access = await getCurrentAccess();
   if (!access.authenticated) redirect(`/login?callbackUrl=${encodeURIComponent(returnTo)}`);
-  if (!hasFeature(access.plan, feature, access.entitlements)) redirect(`/app?upgrade=${feature}`);
+  if (!hasFeature(access.plan, feature, access.entitlements)) redirect(`/upgrade?feature=${encodeURIComponent(feature)}`);
   return access;
 }
