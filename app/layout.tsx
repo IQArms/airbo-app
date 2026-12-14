@@ -14,5 +14,10 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="hu"><body><MainNavigation initialEmail={(await auth())?.user?.email}/>{children}<ProgramFeedbackFromPath/><ReflectionRetestWidget/><PlatformDisclaimer/><Analytics/><SpeedInsights/></body></html>;
+  const session = await auth();
+  const email = session?.user?.email ?? null;
+  const adminEmails = (process.env.ADMIN_EMAILS ?? "").split(",").map((value) => value.trim().toLowerCase()).filter(Boolean);
+  const initialRole = email && adminEmails.includes(email.toLowerCase()) ? "admin" : null;
+
+  return <html lang="hu"><body><MainNavigation initialEmail={email} initialRole={initialRole}/>{children}<ProgramFeedbackFromPath/><ReflectionRetestWidget/><PlatformDisclaimer/><Analytics/><SpeedInsights/></body></html>;
 }

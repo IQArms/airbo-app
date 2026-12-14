@@ -16,10 +16,10 @@ const items = [
   { href: "/activity", label: "Aktivitás" },
 ];
 
-export function MainNavigation({ initialEmail }: { initialEmail?: string | null }) {
+export function MainNavigation({ initialEmail, initialRole }: { initialEmail?: string | null; initialRole?: string | null }) {
   const pathname = usePathname();
   const [email, setEmail] = useState<string | null>(initialEmail ?? null);
-  const [role, setRole] = useState<string | null>(null);
+  const [role, setRole] = useState<string | null>(initialRole ?? null);
 
   useEffect(() => {
     fetch("/api/auth/session", { credentials: "include" })
