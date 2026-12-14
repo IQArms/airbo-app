@@ -1,5 +1,6 @@
 import { db } from "@/src/lib/db/client";
 import { requireSession } from "@/src/lib/auth/session";
+import Link from "next/link";
 export const dynamic = "force-dynamic";
 export default async function SystemPage() {
   await requireSession();
