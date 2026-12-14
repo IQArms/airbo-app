@@ -19,12 +19,13 @@ const items = [
 export function MainNavigation({ initialEmail }: { initialEmail?: string | null }) {
   const pathname = usePathname();
   const [email, setEmail] = useState<string | null>(initialEmail ?? null);
+  const [role, setRole] = useState<string | null>(null);
 
   useEffect(() => {
     fetch("/api/auth/session", { credentials: "include" })
       .then((response) => response.ok ? response.json() : null)
-      .then((session) => setEmail(session?.user?.email ?? null))
-      .catch(() => setEmail(null));
+      .then((session) => { setEmail(session?.user?.email ?? null); setRole(session?.user?.role ?? null); })
+      .catch(() => { setEmail(null); setRole(null); });
   }, [pathname]);
 
   return (
@@ -39,8 +40,9 @@ export function MainNavigation({ initialEmail }: { initialEmail?: string | null 
             const active = item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return <Link key={item.href} href={item.href} aria-current={active ? "page" : undefined} className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition ${active ? "bg-ink text-white" : "text-ink/60 hover:bg-white hover:text-ink"}`}>{item.label}</Link>;
           })}
+          {role === "admin" && <Link href="/admin/system" aria-current={pathname.startsWith("/admin") ? "page" : undefined} className={`shrink-0 rounded-full px-3 py-2 text-sm font-semibold transition ${pathname.startsWith("/admin") ? "bg-coral text-white" : "text-coral hover:bg-white"}`}>Admin</Link>}
         </nav>
-        {email ? <div className="flex shrink-0 items-center gap-2"><span className="hidden max-w-[180px] truncate text-xs text-ink/45 lg:block" title={email}>{email}</span>{pathname === "/app" ? <span className="hidden rounded-full bg-ink/10 px-4 py-2 text-sm font-bold text-ink sm:block">Irányítópult</span> : <Link href="/app" className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-white sm:block">Dashboard</Link>}<button type="button" aria-label="Kijelentkezés" title="Kijelentkezés" onClick={() => signOut({ callbackUrl: "/" })} className="rounded-full border border-ink/10 bg-white p-2 text-ink/70"><LogOut size={17} /></button></div> : <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>}
+        {email ? <div className="flex shrink-0 items-center gap-2"><span className="hidden max-w-[180px] truncate text-xs text-ink/45 lg:block" title={email}>{email}</span>{pathname !== "/app" && <Link href="/app" className="hidden rounded-full bg-ink px-4 py-2 text-sm font-bold text-white sm:block">Irányítópult</Link>}<button type="button" aria-label="Kijelentkezés" title="Kijelentkezés" onClick={() => signOut({ callbackUrl: "/" })} className="rounded-full border border-ink/10 bg-white p-2 text-ink/70"><LogOut size={17} /></button></div> : <Link href="/login" className="hidden shrink-0 rounded-full border border-ink/10 bg-white px-4 py-2 text-sm font-bold text-ink/70 sm:block">Belépés</Link>}
       </div>
     </header>
   );
