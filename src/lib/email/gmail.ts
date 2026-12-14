@@ -22,6 +22,11 @@ export function gmailConfigured() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GMAIL_REFRESH_TOKEN);
 }
 
+/** RFC 2047 encoded-word for UTF-8 mail headers such as Subject. */
+export function encodeMimeHeader(value: string) {
+  return `=?UTF-8?B?${Buffer.from(value, "utf8").toString("base64")}?=`;
+}
+
 async function accessToken() {
   if (!gmailConfigured()) throw new Error("GMAIL_NOT_CONFIGURED");
   const response = await fetch(tokenUrl, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams({ client_id: process.env.GOOGLE_CLIENT_ID!, client_secret: process.env.GOOGLE_CLIENT_SECRET!, refresh_token: process.env.GMAIL_REFRESH_TOKEN!, grant_type: "refresh_token" }) });
@@ -52,7 +57,7 @@ export async function getInboxMessage(id: string) {
 
 export async function sendGmailMessage(to: string, subject: string, body: string) {
   const token = await accessToken();
-  const raw = [`From: ${process.env.GMAIL_ADDRESS}`, `To: ${to}`, `Subject: ${subject}`, "Content-Type: text/plain; charset=UTF-8", "", body].join("\\r\\n");
+  const raw = [`From: ${process.env.GMAIL_ADDRESS}`, `To: ${to}`, `Subject: ${encodeMimeHeader(subject)}`, "MIME-Version: 1.0", "Content-Type: text/plain; charset=UTF-8", "Content-Transfer-Encoding: 8bit", "", body].join("\\r\\n");
   const response = await fetch(`${gmailBase}/messages/send`, { method: "POST", headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" }, body: JSON.stringify({ raw: Buffer.from(raw).toString("base64url") }) });
   if (!response.ok) throw new Error("GMAIL_SEND_FAILED");
   return response.json();
