@@ -13,6 +13,8 @@ model User {
   passwordHash  String?
   emailVerified DateTime?
   role          String   @default("user")
+  plan          String   @default("free")
+  entitlements  Json?
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
   profile       Profile?
