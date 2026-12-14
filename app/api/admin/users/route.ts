@@ -1,0 +1,11 @@
+import { NextResponse } from "next/server";
+import { z } from "zod";
+import { auth } from "@/src/lib/auth/auth";
+import { db } from "@/src/lib/db/client";
+
+const ownerEmail = () => (process.env.ADMIN_OWNER_EMAIL ?? "knochl@gmail.com").toLowerCase();
+async function guard() { const session = await auth(); const email = session?.user?.email?.toLowerCase(); return email && email === ownerEmail() ? session : null; }
+const schema = z.object({ userId: z.string().min(1), role: z.enum(["user", "admin"]) });
+
+export async function GET() { if (!await guard()) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 }); return NextResponse.json({ users: await db.user.findMany({ select: { id: true, email: true, name: true, role: true, createdAt: true }, orderBy: { createdAt: "desc" } }) }); }
+export async function PATCH(request: Request) { if (!await guard()) return NextResponse.json({ error: "FORBIDDEN" }, { status: 403 }); const parsed = schema.safeParse(await request.json()); if (!parsed.success) return NextResponse.json({ error: "INVALID_ROLE" }, { status: 400 }); const target = await db.user.findUnique({ where: { id: parsed.data.userId }, select: { email: true } }); if (!target || target.email.toLowerCase() === ownerEmail()) return NextResponse.json({ error: "OWNER_PROTECTED" }, { status: 400 }); const user = await db.user.update({ where: { id: parsed.data.userId }, data: { role: parsed.data.role }, select: { id: true, email: true, role: true } }); return NextResponse.json({ user }); }
