@@ -3,6 +3,21 @@ import { Buffer } from "node:buffer";
 const tokenUrl = "https://oauth2.googleapis.com/token";
 const gmailBase = "https://gmail.googleapis.com/gmail/v1/users/me";
 
+function decodeBody(data?: string) {
+  if (!data) return "";
+  return Buffer.from(data.replace(/-/g, "+").replace(/_/g, "/"), "base64").toString("utf8");
+}
+
+function findPlainText(part?: { mimeType?: string; body?: { data?: string }; parts?: unknown[] }): string {
+  if (!part) return "";
+  if (part.mimeType === "text/plain" && part.body?.data) return decodeBody(part.body.data);
+  for (const child of (part.parts ?? []) as { mimeType?: string; body?: { data?: string }; parts?: unknown[] }[]) {
+    const body = findPlainText(child);
+    if (body) return body;
+  }
+  return part.mimeType === "text/html" ? decodeBody(part.body?.data) : "";
+}
+
 export function gmailConfigured() {
   return Boolean(process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET && process.env.GMAIL_REFRESH_TOKEN);
 }
@@ -25,6 +40,14 @@ export async function listInboxMessages() {
     const headers = Object.fromEntries((item.payload?.headers ?? []).map((header) => [header.name.toLowerCase(), header.value]));
     return { id: item.id, threadId: item.threadId, subject: headers.subject ?? "(Nincs tárgy)", from: headers.from ?? "Ismeretlen feladó", date: headers.date ?? "", snippet: item.snippet ?? "" };
   }));
+}
+
+export async function getInboxMessage(id: string) {
+  const token = await accessToken();
+  const response = await fetch(`${gmailBase}/messages/${encodeURIComponent(id)}?format=full`, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
+  if (!response.ok) throw new Error("GMAIL_MESSAGE_FAILED");
+  const item = await response.json() as { id: string; payload?: { mimeType?: string; body?: { data?: string }; parts?: unknown[] } };
+  return { id: item.id, body: findPlainText(item.payload) };
 }
 
 export async function sendGmailMessage(to: string, subject: string, body: string) {
