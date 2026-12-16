@@ -23,7 +23,7 @@ export function recommendPrograms(persona: ProgramPersona, scores: CategoryScore
       Focus: 100 - scores.focus,
       Recovery: 100 - scores.recovery,
       Movement: 100 - scores.movement,
-      Workload: scores.stressLoad,
+      Workload: 100 - scores.stressLoad,
     }[dimension];
   }
 }

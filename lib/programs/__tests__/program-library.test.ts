@@ -57,4 +57,10 @@ describe("Video Program Library v1", () => {
     expect(second).toEqual(first);
     expect(recommendPrograms("Recovery Needed", scores).every((program) => program.recommendationRationale?.length)).toBe(true);
   });
+
+  it("treats a high stress-load need as a low stress-load score", () => {
+    const highLoad = recommendPrograms("Recovery Needed", { energy: 70, focus: 70, recovery: 70, movement: 70, stressLoad: 10 });
+    const lowLoad = recommendPrograms("Recovery Needed", { energy: 70, focus: 70, recovery: 70, movement: 70, stressLoad: 90 });
+    expect(highLoad[0]?.recommendationMapping).not.toEqual(lowLoad[0]?.recommendationMapping);
+  });
 });
