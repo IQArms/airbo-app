@@ -49,4 +49,12 @@ describe("Video Program Library v1", () => {
     expect(result.length).toBe(3);
     expect(result.some((program) => program.recommendationMapping?.includes("Recovery"))).toBe(true);
   });
+
+  it("returns deterministic recommendations with a rationale", () => {
+    const scores = { energy: 55, focus: 70, recovery: 20, movement: 60, stressLoad: 80 };
+    const first = recommendPrograms("Recovery Needed", scores).map((program) => program.id);
+    const second = recommendPrograms("Recovery Needed", scores).map((program) => program.id);
+    expect(second).toEqual(first);
+    expect(recommendPrograms("Recovery Needed", scores).every((program) => program.recommendationRationale?.length)).toBe(true);
+  });
 });
