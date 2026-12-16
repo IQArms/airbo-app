@@ -42,6 +42,8 @@ describe("Video Program Library v1", () => {
     expect(programs.filter((program) => program.contentStatus !== "planned")).toHaveLength(30);
     expect(programs.every((program) => program.scriptStatus === "published")).toBe(true);
     expect(programs.every((program) => (program.recommendationMapping?.length ?? 0) > 0)).toBe(true);
+    expect(programs.every((program) => program.video.videoPath.endsWith(".mp4"))).toBe(true);
+    expect(programs.every((program) => program.targetPersonas.length > 0)).toBe(true);
   });
 
   it("uses catalog recommendation mappings when ranking programs", () => {
