@@ -34,6 +34,11 @@ describe("Assessment Engine v1", () => {
     expect(output.explanation.length).toBeGreaterThan(20);
   });
 
+  it("keeps recommendations aligned with the daily program", () => {
+    const output = runAssessment(input(3));
+    expect(output.recommendations.map((item) => item.id)).toEqual(output.dailyProgram.steps.map((step) => step.programId));
+  });
+
   it("ignores unknown question ids", () => {
     const output = runAssessment({ responses: [{ questionId: "unknown", answer: 1 }] });
     expect(output.energyIndex).toBe(50);
