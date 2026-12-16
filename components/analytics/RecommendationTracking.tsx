@@ -1,5 +1,5 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { trackEvent } from "@/lib/analytics/local-events";
 import type { Program } from "@/lib/programs";
-export function RecommendationTracking({ programs }: { programs: Program[] }) { useEffect(() => { programs.forEach((program) => trackEvent("recommendation_generated", { programId: program.id })); }, [programs]); return null; }
+export function RecommendationTracking({ programs }: { programs: Program[] }) { const tracked = useRef(new Set<string>()); useEffect(() => { programs.forEach((program) => { if (tracked.current.has(program.id)) return; tracked.current.add(program.id); trackEvent("recommendation_generated", { programId: program.id }); }); }, [programs]); return null; }
