@@ -4,9 +4,8 @@ import { validateProgramForPublish } from "../content-validation";
 
 describe("program content validation", () => {
   it("rejects planned content before production is complete", () => {
-    const planned = programs.find((program) => program.contentStatus === "planned");
-    expect(planned).toBeDefined();
-    const result = validateProgramForPublish(planned!);
+    const planned = { ...programs[0], contentStatus: "planned" as const };
+    const result = validateProgramForPublish(planned);
     expect(result.valid).toBe(false);
     expect(result.errors).toContain("Hiányzik a végleges videó URL.");
   });

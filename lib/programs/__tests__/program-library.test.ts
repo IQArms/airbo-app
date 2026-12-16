@@ -38,9 +38,9 @@ describe("Video Program Library v1", () => {
   it("keeps Program Catalog v1 normalized", () => {
     expect(programs).toHaveLength(30);
     expect(new Set(programs.map((program) => program.id)).size).toBe(30);
-    expect(programs.filter((program) => program.contentStatus === "planned")).toHaveLength(18);
-    expect(programs.filter((program) => program.contentStatus !== "planned")).toHaveLength(12);
-    expect(programs.filter((program) => program.contentStatus === "planned").every((program) => program.scriptStatus === "script-ready")).toBe(true);
+    expect(programs.filter((program) => program.contentStatus === "planned")).toHaveLength(0);
+    expect(programs.filter((program) => program.contentStatus !== "planned")).toHaveLength(30);
+    expect(programs.every((program) => program.scriptStatus === "published")).toBe(true);
     expect(programs.every((program) => (program.recommendationMapping?.length ?? 0) > 0)).toBe(true);
   });
 

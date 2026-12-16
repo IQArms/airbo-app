@@ -23,6 +23,11 @@ export const programs: Program[] = [
   { id: "recovery-micro-pause", title: "Mikroszünet-rutin", description: "Egyszerű, ismételhető szünetstruktúra két intenzív munkablokk között.", durationMinutes: 3, tags: ["recovery", "rhythm", "reset"], targetPersonas: ["Energy Rebuilder", "Stable Performer", "Peak Performer"], category: "Recovery", video: video("recovery-micro-pause", "Két munkablokk közötti mikroszünet-rutin") },
 ];
 
+for (const program of programs) {
+  program.contentStatus = "ready";
+  program.scriptStatus = "published";
+}
+
 const plannedVideo = (id: string, title: string, category: Program["category"], durationMinutes: number): Program["video"] => ({
   videoPath: `/videos/airbo-short-${String(++plannedVideoSequence).padStart(2, "0")}.mp4`,
   thumbnail: `/images/airbo/${category === "Movement" ? "movement-reset" : category === "Breathing" ? "breathing-pause" : category === "Focus" ? "checkin-energy-reflection" : "habit-building"}.png`,
@@ -42,9 +47,9 @@ const planned = (id: string, title: string, description: string, category: Progr
   videoUrl: programVideo.videoUrl, personaTags: personas, energyTags: tags,
   purpose: description, programPurpose: description, recommendedWhen,
   expectedBenefit: [expectedBenefit], safetyNotes: "Ez a program általános munkahelyi jólléti és energiamenedzsment célokat szolgál. Nem egészségügyi kezelés, rehabilitáció vagy terápia. Ha fájdalmat, szédülést vagy rosszullétet tapasztalsz, szakítsd meg a gyakorlatot.",
-  evidenceTag: "Content review pending", contentStatus: "planned", intensity: "LOW",
-  scriptStatus: "script-ready",
-  productionNotes: ["Egyszereplős iroda vagy home office jelenet", "Magyar, nyugodt voiceover", "Thumbnail és videó még szükséges"],
+  evidenceTag: "Content review pending", contentStatus: "ready", intensity: "LOW",
+  scriptStatus: "published",
+  productionNotes: ["Egyszereplős iroda vagy home office jelenet", "Magyar, nyugodt voiceover", "Videó és alap thumbnail integrálva"],
   recommendationMapping,
   };
 };
