@@ -11,6 +11,7 @@ export interface VideoMetadata {
   videoUrl?: string;
   captionsUrl?: string;
   transcript?: string;
+  recommendationRationale?: string;
 }
 
 export interface Program {
