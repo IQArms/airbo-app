@@ -41,4 +41,5 @@ export interface Program {
   assetSlug?: string;
   intensity?: "LOW" | "MODERATE";
   transcript?: string;
+  recommendationRationale?: string;
 }
