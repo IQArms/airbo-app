@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, BarChart3, Database, Mail, MessageSquare, ShieldCheck, Users } from "lucide-react";
 import { db } from "@/src/lib/db/client";
-import { requireSession } from "@/src/lib/auth/session";
+import { requireAdmin } from "@/src/lib/auth/session";
 
 export const dynamic = "force-dynamic";
 
@@ -15,7 +15,7 @@ const adminLinks = [
 ] as const;
 
 export default async function SystemPage() {
-  await requireSession();
+  await requireAdmin();
   const [database, registrations, migration] = await Promise.all([
     db.$queryRaw`SELECT 1 AS ok`.then(() => "Elérhető").catch(() => "Nem érhető el"),
     db.user.findMany({ select: { id: true, email: true, createdAt: true }, orderBy: { createdAt: "desc" }, take: 10 }).catch(() => []),
