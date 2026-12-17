@@ -5,8 +5,14 @@ let plannedVideoSequence = 12;
 const video = (id: string, label: string, durationMinutes = 2, category: Program["category"] = "Breathing") => {
   const index = ++videoSequence;
   const videoUrl = `/videos/airbo-short-${String(index).padStart(2, "0")}.mp4`;
+  const specificThumbnail: Record<string, string> = {
+    "breath-reset-02": "focus-breath", "breath-start-day": "breathing-pause", "breath-transition": "meeting-recovery",
+    "focus-deep-start": "focus-breath", "focus-distraction-reset": "context-switching-reset", "focus-close-loop": "checkin-energy-reflection",
+    "movement-desk-reset": "posture-reset", "movement-midday": "movement-reset", "movement-shoulder-flow": "screen-fatigue-recovery",
+    "recovery-screen-break": "screen-fatigue-recovery", "recovery-end-day": "overload-recovery", "recovery-micro-pause": "meeting-recovery",
+  };
   const categoryThumbnail = category === "Movement" ? "movement-reset" : category === "Focus" ? "checkin-energy-reflection" : category === "Recovery" ? "habit-building" : "breathing-pause";
-  return { videoPath: videoUrl, thumbnail: `/images/airbo/${categoryThumbnail}.png`, provider: "local" as const, accessibilityLabel: label, durationSeconds: durationMinutes * 60, videoUrl };
+  return { videoPath: videoUrl, thumbnail: `/images/airbo/${specificThumbnail[id] ?? categoryThumbnail}.png`, provider: "local" as const, accessibilityLabel: label, durationSeconds: durationMinutes * 60, videoUrl };
 };
 
 export const programs: Program[] = [
