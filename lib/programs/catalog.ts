@@ -5,7 +5,8 @@ let plannedVideoSequence = 12;
 const video = (id: string, label: string, durationMinutes = 2, category: Program["category"] = "Breathing") => {
   const index = ++videoSequence;
   const videoUrl = `/videos/airbo-short-${String(index).padStart(2, "0")}.mp4`;
-  return { videoPath: videoUrl, thumbnail: `/programs/${id}.jpg`, provider: "local" as const, accessibilityLabel: label, durationSeconds: durationMinutes * 60, videoUrl };
+  const categoryThumbnail = category === "Movement" ? "movement-reset" : category === "Focus" ? "checkin-energy-reflection" : category === "Recovery" ? "habit-building" : "breathing-pause";
+  return { videoPath: videoUrl, thumbnail: `/images/airbo/${categoryThumbnail}.png`, provider: "local" as const, accessibilityLabel: label, durationSeconds: durationMinutes * 60, videoUrl };
 };
 
 export const programs: Program[] = [
