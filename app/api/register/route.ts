@@ -29,6 +29,13 @@ export async function POST(request: Request) {
     }
     return created;
   });
-  try { await sendWelcomeEmail({ name: user.name ?? "Air-Bo tag", email: user.email }); } catch (error) { console.error("Welcome email could not be sent", error); }
-  return NextResponse.json({ id: user.id, email: user.email, profileId: user.profile?.id, imported: Boolean(handoff?.assessmentResult) }, { status: 201 });
+  type WelcomeEmailStatus = { sent: boolean; skipped?: boolean; failed?: boolean };
+  let emailStatus: WelcomeEmailStatus = { sent: false, skipped: true };
+  try {
+    emailStatus = await sendWelcomeEmail({ name: user.name ?? "Air-Bo tag", email: user.email });
+  } catch (error) {
+    console.error("Welcome email could not be sent", error);
+    emailStatus = { sent: false, failed: true };
+  }
+  return NextResponse.json({ id: user.id, email: user.email, profileId: user.profile?.id, imported: Boolean(handoff?.assessmentResult), welcomeEmail: emailStatus }, { status: 201 });
 }
