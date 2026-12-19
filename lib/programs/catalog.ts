@@ -101,4 +101,11 @@ const activationAssetSlugs: Record<string, string> = {
   "recovery-overload-reset": "overload-recovery",
 };
 
+const HungarianProgramTitles: Record<string, string> = {
+  "movement-neck-reset": "Nyak- és vállreset", "movement-thoracic-rotation": "Törzsátmozgatás", "movement-wrist-relief": "Csukló- és alkarreset", "movement-hip-opener": "Csípőátmozgatás", "movement-standing-flow": "Álló átmozgató rutin",
+  "breath-physiological-sigh": "Megkönnyebbülést segítő légzés", "breath-box-breathing": "Dobozlégzés", "breath-four-six": "4–6-os légzés", "breath-calm-reset": "Nyugodt újraindítás", "breath-stress-interrupt": "Stresszmegszakító szünet",
+  "focus-deep-work-ritual": "Mélymunka-indító rutin", "focus-context-switch-reset": "Feladatváltó reset", "focus-email-reset": "E-mail utáni fókuszváltás", "focus-afternoon-recovery": "Délutáni fókusz-visszaállítás",
+  "recovery-afternoon-recharge": "Délutáni feltöltődés", "recovery-screen-fatigue": "Képernyőfáradtság utáni szünet", "recovery-energy-dip": "Energiaesés utáni újraindítás", "recovery-overload-reset": "Túlterheltség utáni helyreállítás"
+};
+for (const program of programs) program.title = HungarianProgramTitles[program.id] ?? program.title;
 export function getProgramById(id: string) { return programs.find((program) => program.id === id); }
