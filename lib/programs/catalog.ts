@@ -87,6 +87,7 @@ const defaultInstructions: Record<Program["category"], string[]> = {
 
 for (const program of programs) {
   program.instructions ??= defaultInstructions[program.category];
+  program.scriptStatus ??= "published";
   if (!program.recommendationMapping) {
     program.recommendationMapping = [program.category === "Movement" ? "Movement" : program.category === "Breathing" ? "Recovery" : program.category];
   }
