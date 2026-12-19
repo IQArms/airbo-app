@@ -30,11 +30,6 @@ export const programs: Program[] = [
   { id: "recovery-micro-pause", title: "Mikroszünet-rutin", description: "Egyszerű, ismételhető szünetstruktúra két intenzív munkablokk között.", durationMinutes: 3, tags: ["recovery", "rhythm", "reset"], targetPersonas: ["Energy Rebuilder", "Stable Performer", "Peak Performer"], category: "Recovery", video: video("recovery-micro-pause", "Két munkablokk közötti mikroszünet-rutin") },
 ];
 
-for (const program of programs) {
-  program.contentStatus = "ready";
-  program.scriptStatus = "published";
-}
-
 const plannedVideo = (id: string, title: string, category: Program["category"], durationMinutes: number): Program["video"] => ({
   videoPath: `/videos/airbo-short-${String(++plannedVideoSequence).padStart(2, "0")}.mp4`,
   thumbnail: `/images/airbo/${category === "Movement" ? "movement-reset" : category === "Breathing" ? "breathing-pause" : category === "Focus" ? "checkin-energy-reflection" : "habit-building"}.png`,
@@ -83,7 +78,15 @@ programs.push(
   planned("recovery-overload-reset", "Overload Recovery", "Ötperces munkaritmus-reset, amikor túl sok szál fut párhuzamosan.", "Recovery", 5, ["recovery", "workload", "reset"], ["Túlterhelt napokon", "Sok párhuzamos feladatnál"], "Átláthatóbb következő lépés.", ["Recovery Needed", "Focus Builder"]),
 );
 
+const defaultInstructions: Record<Program["category"], string[]> = {
+  Breathing: ["Ülj kényelmesen, és tedd le a kezed a billentyűzetről.", "Kövesd a videó lassú légzési ritmusát, erőltetés nélkül.", "A végén vegyél egy természetes levegőt, majd térj vissza a feladatodhoz."],
+  Focus: ["Zárd be a felesleges ablakokat, és jelöld ki az egyetlen következő feladatot.", "Kövesd a videó lépéseit nyugodt tempóban.", "A végén kezdd el a kijelölt munkablokkot megszakítás nélkül."],
+  Movement: ["Állj fel, és hagyj magad körül annyi helyet, hogy kényelmesen mozoghass.", "Végezd el a videó mozdulatait lassan, csak kellemes tartományban.", "Ha fájdalmat, szédülést vagy rosszullétet érzel, azonnal állj meg."],
+  Recovery: ["Tedd félre rövid időre a képernyőt és a telefonodat.", "Kövesd a videó egyszerű lépéseit, a saját tempódban.", "A végén figyeld meg, mire van szükséged a következő munkablokkhoz."]
+};
+
 for (const program of programs) {
+  program.instructions ??= defaultInstructions[program.category];
   if (!program.recommendationMapping) {
     program.recommendationMapping = [program.category === "Movement" ? "Movement" : program.category === "Breathing" ? "Recovery" : program.category];
   }
@@ -97,14 +100,5 @@ const activationAssetSlugs: Record<string, string> = {
   "recovery-screen-fatigue": "screen-fatigue-recovery",
   "recovery-overload-reset": "overload-recovery",
 };
-
-for (const program of programs) {
-  if (activationAssetSlugs[program.id]) {
-    const slug = activationAssetSlugs[program.id];
-    program.assetSlug = slug;
-    program.thumbnail = `/images/airbo/${slug}.png`;
-    program.video.thumbnail = program.thumbnail;
-  }
-}
 
 export function getProgramById(id: string) { return programs.find((program) => program.id === id); }

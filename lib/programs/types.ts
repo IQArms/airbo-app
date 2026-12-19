@@ -12,6 +12,7 @@ export interface VideoMetadata {
   captionsUrl?: string;
   transcript?: string;
   recommendationRationale?: string;
+  instructions?: string[];
 }
 
 export interface Program {
@@ -42,4 +43,5 @@ export interface Program {
   intensity?: "LOW" | "MODERATE";
   transcript?: string;
   recommendationRationale?: string;
+  instructions?: string[];
 }
