@@ -29,7 +29,7 @@ export default async function UpgradePage({ searchParams }: { searchParams: Prom
           <p className="mt-8 text-xs font-bold uppercase tracking-[.16em] text-coral">Csomagszinthez kötött funkció</p>
           <h1 className="mt-3 text-4xl font-semibold tracking-[-.04em]">{label}</h1>
           <p className="mt-5 text-lg leading-8 text-ink/60">Ez a funkció a jelenlegi <strong className="text-ink">{planLabels[access.plan]}</strong> csomagodban még nem érhető el.</p>
-          <div className="mt-8 rounded-3xl bg-ink p-6 text-white"><div className="flex items-center gap-2 font-semibold"><Sparkles size={17} className="text-mint" /> Szeretnél többet kihozni az Energy Journey-ből?</div><p className="mt-3 text-sm leading-6 text-white/60">A hozzáférési szinteket később személyre szabottan is be tudjuk állítani.</p></div>
+          <div className="mt-8 rounded-3xl bg-ink p-6 text-white"><div className="flex items-center gap-2 font-semibold"><Sparkles size={17} className="text-mint" /> Szeretnél többet kihozni az fejlődési utad-ből?</div><p className="mt-3 text-sm leading-6 text-white/60">A hozzáférési szinteket később személyre szabottan is be tudjuk állítani.</p></div>
           <Link href="/profile" className="mt-8 inline-flex rounded-full bg-ink px-5 py-3 font-semibold text-white">Csomagom megtekintése</Link>
         </section>
       </div>
