@@ -25,7 +25,7 @@ export async function POST(request: Request) {
       await tx.assessmentSnapshot.create({ data: { id: `assessment-${handoff.completedAt}`, userId: created.id, energyIndex: result.energyIndex, categoryScores: result.categoryScores, persona: result.persona, completedAt: new Date(handoff.completedAt) } });
       await tx.recommendationHistory.create({ data: { userId: created.id, recommendations } });
       await tx.profile.update({ where: { userId: created.id }, data: { currentPersona: result.persona, latestEnergyIndex: result.energyIndex, assessmentsCompleted: 1 } });
-      await tx.activityEvent.create({ data: { id: `assessment-completed-${created.id}`, userId: created.id, type: "assessment_completed", title: "Assessment completed", description: "Az első energia-insightod bekerült a Journey-dbe." } });
+      await tx.activityEvent.create({ data: { id: `assessment-completed-${created.id}`, userId: created.id, type: "assessment_completed", title: "Felmérés befejezve", description: "Az első energiafelismerésed bekerült a fejlődési utadba." } });
     }
     return created;
   });

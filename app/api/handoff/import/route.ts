@@ -23,7 +23,7 @@ export async function POST(request: Request) {
     await tx.assessmentSnapshot.create({ data: { id: snapshotId, userId, energyIndex: result.energyIndex, categoryScores: result.categoryScores, persona: result.persona, completedAt: new Date(handoff.completedAt) } });
     await tx.recommendationHistory.create({ data: { userId, recommendations } });
     await tx.profile.update({ where: { userId }, data: { currentPersona: result.persona, latestEnergyIndex: result.energyIndex, assessmentsCompleted: { increment: 1 } } });
-    await tx.activityEvent.create({ data: { id: `assessment-completed-${snapshotId}`, userId, type: "assessment_completed", title: "Assessment completed", description: "Az első energia-insightod bekerült a Journey-dbe." } });
+    await tx.activityEvent.create({ data: { id: `assessment-completed-${snapshotId}`, userId, type: "assessment_completed", title: "Felmérés befejezve", description: "Az első energiafelismerésed bekerült a fejlődési utadba." } });
     return true;
   });
   return NextResponse.json({ imported, skipped: !imported });
