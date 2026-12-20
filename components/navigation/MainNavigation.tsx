@@ -5,8 +5,7 @@ import { Leaf, LogOut } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { signOut } from "next-auth/react";
-
-const translations = { hu: { home: "Kezdőlap", assessment: "Felmérés", programs: "Programok", videos: "Videótár", recommendations: "Ajánlások", journey: "Fejlődési út", activity: "Aktivitás", profile: "Profil", admin: "Admin", permissions: "Jogosultságok", dashboard: "Irányítópult", login: "Belépés", logout: "Kijelentkezés" }, en: { home: "Home", assessment: "Assessment", programs: "Programs", videos: "Video library", recommendations: "Recommendations", journey: "Journey", activity: "Activity", profile: "Profile", admin: "Admin", permissions: "Permissions", dashboard: "Dashboard", login: "Log in", logout: "Log out" } } as const;
+import { uiCopy } from "@/src/lib/i18n/language";
 
 const items = [
   { href: "/", key: "home", exact: true },
@@ -25,9 +24,9 @@ export function MainNavigation({ initialEmail, initialRole, initialPlan }: { ini
   const [role, setRole] = useState<string | null>(initialRole ?? null);
   const [plan] = useState<string | null>(initialPlan ?? null);
   const [language, setLanguage] = useState<"hu" | "en">("hu");
-  const copy = translations[language];
+  const copy = uiCopy[language].nav;
   useEffect(() => { const match = document.cookie.match(/(?:^|; )airbo-language=(hu|en)/); if (match) setLanguage(match[1] as "hu" | "en"); }, []);
-  function toggleLanguage() { const next = language === "hu" ? "en" : "hu"; setLanguage(next); document.cookie = `airbo-language=${next}; path=/; max-age=31536000`; document.documentElement.lang = next; }
+  function toggleLanguage() { const next = language === "hu" ? "en" : "hu"; setLanguage(next); document.cookie = `airbo-language=${next}; path=/; max-age=31536000`; document.documentElement.lang = next; window.location.reload(); }
 
   useEffect(() => {
     fetch("/api/auth/session", { credentials: "include" })
